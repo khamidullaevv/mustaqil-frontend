@@ -30,5 +30,15 @@
   "common": {
     "loading": "Yuklanmoqda...",
     "error": "Xatolik yuz berdi"
+  },
+  "landing": {
+    "nav": {
+      "features": "Imkoniyatlar",
+      "how": "Qanday ishlaydi",
+      "subjects": "Fanlar",
+      "faq": "Savol-javob"
+    },
+    "login": "Kirish",
+    "get_started": "Boshlash"
   }
 }

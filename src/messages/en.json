@@ -30,5 +30,15 @@
   "common": {
     "loading": "Loading...",
     "error": "An error occurred"
+  },
+  "landing": {
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "subjects": "Subjects",
+      "faq": "FAQ"
+    },
+    "login": "Login",
+    "get_started": "Get started"
   }
 }
