@@ -15,6 +15,7 @@ import type { LoginInput, RegisterInput } from '@/lib/api';
 
 interface AuthContextType {
   user: User | null;
+  loading: boolean;
   isLoading: boolean;
   isAuthenticated: boolean;
   login: (input: LoginInput) => Promise<AuthResponse>;
@@ -26,22 +27,20 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
 
   const loadUser = useCallback(async () => {
     if (!isAuthenticated()) {
-      setIsLoading(false);
+      setLoading(false);
       return;
     }
-    try {
-      const u = await getMe();
-      setUser(u);
-    } catch {
-      clearToken();
-      setUser(null);
-    } finally {
-      setIsLoading(false);
-    }
+    await getMe()
+      .then((u) => setUser(u))
+      .catch(() => {
+        clearToken();
+        setUser(null);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -83,12 +82,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const handleLogout = useCallback(() => {
     clearToken();
     setUser(null);
-    setIsLoading(false);
+    setLoading(false);
   }, []);
 
   const value: AuthContextType = {
     user,
-    isLoading,
+    loading,
+    isLoading: loading,
     isAuthenticated: !!user,
     login: handleLogin,
     logout: handleLogout,

@@ -11,15 +11,26 @@ interface PrivateRouteProps {
 }
 
 export function PrivateRoute({ children, locale }: PrivateRouteProps) {
-const { isAuthenticated, isLoading } = useAuth();
-const router = useRouter();
+  const { user, loading } = useAuth();
+  const router = useRouter();
 
-useEffect(() => {
-  if (!isAuthenticated) {
-    router.push(`/${locale}/login`);
+  useEffect(() => {
+    if (!loading && !user) {
+      router.replace(`/${locale}/login`);
+    }
+  }, [loading, user, router, locale]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p className="text-sm text-muted-foreground">Loading...</p>
+      </div>
+    );
   }
-}, [isAuthenticated, router, locale]);
 
-  if (isLoading) return null;
-return <>{children}</>;
+  if (!loading && !user) {
+    return null;
+  }
+
+  return <>{children}</>;
 }

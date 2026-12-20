@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -48,6 +49,7 @@ export function LoginForm({
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
+  const router = useRouter();
   const { login: authLogin } = useAuth();
 
   const validate = (): boolean => {
@@ -74,9 +76,7 @@ export function LoginForm({
     setIsLoading(true);
     try {
       await authLogin({ username, password });
-      if (typeof window !== 'undefined') {
-        window.location.href = `/${locale}/dashboard`;
-      }
+      router.replace(`/${locale}/dashboard`);
     } catch (err: unknown) {
       const message =
         err instanceof Error ? err.message : error.invalid_credentials;
