@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X, LogIn, UserPlus } from 'lucide-react';
+import { Menu, X, LogIn, UserPlus, Sparkles } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import LanguageSwitcher from './language-switcher';
@@ -25,15 +25,23 @@ interface NavTranslations {
 }
 
 export default function Header({ nav }: { nav: NavTranslations }) {
-  const { user, logout, isAuthenticated, isLoading } = useAuth();
+  const { logout, isAuthenticated, isLoading } = useAuth();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  // While the auth state is hydrating, show a minimal header.
+  // Пока идёт гидратация — минимальный хедер с блюром
   if (isLoading) {
     return (
-      <header className="sticky top-0 z-50 border-b border-border bg-background">
-        <div className="flex h-12 items-center justify-between px-4">
-          <span className="text-lg font-bold tracking-tight">Mustaqil</span>
+      <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl">
+        <div className="flex h-14 items-center justify-between rounded-2xl border border-white/40 bg-white/60 px-4 backdrop-blur-xl shadow-lg shadow-slate-900/5">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-500 opacity-60" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-500" />
+            </span>
+            <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent">
+              Mustaqil
+            </span>
+          </div>
           <div className="hidden md:flex items-center gap-8">
             <LanguageSwitcher />
           </div>
@@ -43,70 +51,89 @@ export default function Header({ nav }: { nav: NavTranslations }) {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-background">
-      <div className="flex h-12 items-center justify-between px-4">
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-bold tracking-tight">Mustaqil</span>
-        </div>
+    <header className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-6xl">
+      <div className="relative flex h-14 items-center justify-between rounded-2xl border border-white/50 bg-white/70 px-4 backdrop-blur-xl shadow-lg shadow-slate-900/5 transition-all duration-300">
+        {/* Логотип с пульсирующей точкой */}
+        <Link href="/" className="group flex items-center gap-2">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-500 opacity-60" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-500 transition-transform group-hover:scale-125" />
+          </span>
+          <Sparkles className="h-4 w-4 text-accent-500 transition-transform duration-500 group-hover:rotate-12" />
+          <span className="text-lg font-bold tracking-tight bg-gradient-to-r from-brand-700 to-brand-500 bg-clip-text text-transparent">
+            Mustaqil
+          </span>
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8">
+        {/* Навигация (десктоп) */}
+        <div className="hidden md:flex items-center gap-1">
           {isAuthenticated ? (
             <>
               {navLinks.map((link) => (
                 <Link
                   key={link.key}
                   href={link.href}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="group relative px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
                 >
                   {nav[link.key]}
+                  <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 transition-transform duration-300 group-hover:scale-x-100" />
                 </Link>
               ))}
               <Button
                 variant="outline"
                 size="sm"
                 onClick={logout}
-                className="h-8 px-3 text-sm"
+                className="ml-2 h-9 rounded-full border-slate-200 bg-white/50 px-4 text-sm backdrop-blur transition-all hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700"
               >
                 {nav.logout}
               </Button>
             </>
           ) : (
             <>
-              <Link href="/login">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="h-8 px-3 text-sm"
-                >
-                  <LogIn className="mr-2 h-4 w-4" /> {nav.login}
-                </Button>
+              <Link
+                href="/login"
+                className="group relative px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:text-brand-700"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <LogIn className="h-4 w-4 transition-transform group-hover:-translate-x-0.5" />
+                  {nav.login}
+                </span>
+                <span className="absolute inset-x-3 -bottom-0.5 h-0.5 origin-left scale-x-0 rounded-full bg-gradient-to-r from-brand-500 to-accent-500 transition-transform duration-300 group-hover:scale-x-100" />
               </Link>
-              <Link href="/register">
+              <Link href="/register" className="ml-2">
                 <Button
-                  variant="outline"
                   size="sm"
-                  className="h-8 px-3 text-sm"
+                  className="group h-9 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-4 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition-all hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-600/30"
                 >
-                  <UserPlus className="mr-2 h-4 w-4" /> {nav.register}
+                  <UserPlus className="mr-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  {nav.register}
                 </Button>
               </Link>
             </>
           )}
-          <LanguageSwitcher />
+          <div className="ml-2">
+            <LanguageSwitcher />
+          </div>
         </div>
 
+        {/* Бургер (мобилка) */}
         <button
-          className="md:hidden inline-flex items-center justify-center rounded-md p-2 text-foreground hover:bg-accent hover:text-accent-foreground"
+          className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-slate-700 transition-colors hover:bg-brand-50 hover:text-brand-700"
           aria-label="Open menu"
           onClick={() => setIsMenuOpen((prev) => !prev)}
         >
-          {isMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {isMenuOpen && (
-        <div className="md:hidden border-b border-border bg-background">
-          <div className="flex flex-col gap-2 px-4 py-4">
+      {/* Мобильное меню с плавным раскрытием */}
+      <div
+        className={`md:hidden overflow-hidden transition-all duration-300 ease-out ${
+          isMenuOpen ? 'max-h-96 opacity-100 mt-2' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="rounded-2xl border border-white/50 bg-white/80 px-4 py-4 backdrop-blur-xl shadow-lg shadow-slate-900/5">
+          <div className="flex flex-col gap-2">
             {isAuthenticated ? (
               <>
                 {navLinks.map((link) => (
@@ -114,7 +141,7 @@ export default function Header({ nav }: { nav: NavTranslations }) {
                     key={link.key}
                     href={link.href}
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                    className="rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
                   >
                     {nav[link.key]}
                   </Link>
@@ -123,7 +150,7 @@ export default function Header({ nav }: { nav: NavTranslations }) {
                   variant="outline"
                   size="sm"
                   onClick={logout}
-                  className="w-full text-sm"
+                  className="mt-1 w-full rounded-full text-sm"
                 >
                   {nav.logout}
                 </Button>
@@ -133,23 +160,30 @@ export default function Header({ nav }: { nav: NavTranslations }) {
                 <Link
                   href="/login"
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-brand-50 hover:text-brand-700"
                 >
                   {nav.login}
                 </Link>
                 <Link
                   href="/register"
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                  className="mt-1"
                 >
-                  {nav.register}
+                  <Button
+                    size="sm"
+                    className="w-full rounded-full bg-gradient-to-r from-brand-600 to-brand-500 text-sm font-semibold text-white"
+                  >
+                    {nav.register}
+                  </Button>
                 </Link>
               </>
             )}
-            <LanguageSwitcher />
+            <div className="mt-2 pt-2 border-t border-slate-100">
+              <LanguageSwitcher />
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }
