@@ -1,4 +1,4 @@
-export function SubjectMarquee() {
+export function SubjectsMarquee() {
   const items = [
     'Matematika', 'Fizika', 'Ingliz tili', 'Kimyo', 'Biologiya',
     'Tarix', 'Algebra', 'Geometriya', 'Ona tili', 'Informatika',

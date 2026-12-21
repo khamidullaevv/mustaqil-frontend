@@ -8,7 +8,9 @@ import { Features } from '@/components/landing/features';
 import { HowItWorks } from '@/components/landing/how-it-works';
 import { SubjectsPreview } from '@/components/landing/subjects-preview';
 import { Faq } from '@/components/landing/faq';
+import { SubjectsMarquee } from '@/components/landing/subjects-marquee';
 import { CtaBanner } from '@/components/landing/cta-banner';
+import { Footer } from '@/components/footer';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,7 +33,7 @@ export default async function LocalePage({
       <Hero locale={locale} />
       <Features />
       <HowItWorks />
-      <SubjectMarquee />
+      <SubjectsMarquee />
       <SubjectsPreview locale={locale} />
       <Faq />
       <CtaBanner locale={locale} />
