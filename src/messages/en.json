@@ -39,6 +39,46 @@
       "faq": "FAQ"
     },
     "login": "Login",
-    "get_started": "Get started"
+    "get_started": "Get started",
+    "features": {
+      "title": "Everything you need in one place",
+      "subtitle": "Tools that make your Milliy sertifikat preparation effective",
+      "cards": {
+        "daily_tasks": {
+          "title": "Daily tasks",
+          "description": "A new question every day to solidify your knowledge."
+        },
+        "streaks": {
+          "title": "Streaks",
+          "description": "Study daily, keep your streak alive, stay motivated."
+        },
+        "leaderboard": {
+          "title": "Leaderboard",
+          "description": "Compare with others and climb to the top."
+        },
+        "progress": {
+          "title": "Progress analytics",
+          "description": "Track your results by subject and topic."
+        }
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "subtitle": "Start preparing in three simple steps",
+      "steps": {
+        "step1": {
+          "title": "Choose your subject",
+          "description": "Pick one of your Milliy sertifikat subjects."
+        },
+        "step2": {
+          "title": "Answer daily questions",
+          "description": "Solve a fresh set of questions every day."
+        },
+        "step3": {
+          "title": "Track streak and progress",
+          "description": "Follow your results and stay consistent."
+        }
+      }
+    }
   }
 }

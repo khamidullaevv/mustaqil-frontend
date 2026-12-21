@@ -39,6 +39,46 @@
       "faq": "Savol-javob"
     },
     "login": "Kirish",
-    "get_started": "Boshlash"
+    "get_started": "Boshlash",
+    "features": {
+      "title": "Barcha imkoniyatlar bir joyda",
+      "subtitle": "Milliy sertifikatga tayyorgarlikni samarali qilish uchun zarur vositalar",
+      "cards": {
+        "daily_tasks": {
+          "title": "Kundalik vazifalar",
+          "description": "Har kuni yangi savol – bilimni mustahkamlash oson."
+        },
+        "streaks": {
+          "title": "Seriyalar",
+          "description": "Har kuni o'qib, seriya va motivatsiyani saqlang."
+        },
+        "leaderboard": {
+          "title": "Reyting",
+          "description": "Boshqalar bilan solishtiring, yuqoriga intiling."
+        },
+        "progress": {
+          "title": "Taraqqiyot tahlili",
+          "description": "Fan va mavzu bo'yicha natijalarni kuzating."
+        }
+      }
+    },
+    "how": {
+      "title": "Qanday ishlaydi",
+      "subtitle": "Uch oddiy qadam bilan tayyorgarlikni boshlang",
+      "steps": {
+        "step1": {
+          "title": "Fanni tanlang",
+          "description": "Milliy sertifikat fanlaridan birini tanlang."
+        },
+        "step2": {
+          "title": "Har kuni savollarga javob bering",
+          "description": "Har kuni yangi savollar to'plamini yeching."
+        },
+        "step3": {
+          "title": "Seriya va taraqqiyotni kuzating",
+          "description": "Natijalarni kuzatib, izchil o'qib boring."
+        }
+      }
+    }
   }
 }
