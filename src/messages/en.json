@@ -1,162 +1,104 @@
 {
   "nav": {
-    "login": "Login",
-    "register": "Register",
-    "logout": "Logout",
     "dashboard": "Dashboard",
     "subjects": "Subjects",
     "progress": "Progress",
-    "leaderboard": "Leaderboard"
-  },
-  "auth": {
-    "register": "Register",
+    "leaderboard": "Leaderboard",
     "login": "Login",
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "register_button": "Create account",
-    "login_button": "Login",
-    "login_link": "Already have an account? Login",
-    "register_link": "Don't have an account? Register"
-  },
-  "auth_error": {
-    "invalid_credentials": "Invalid credentials"
-  },
-  "validation": {
-    "username_required": "Username is required",
-    "password_min": "Password must be at least 8 characters",
-    "password_required": "Password is required"
+    "logout": "Logout",
+    "register": "Register"
   },
   "common": {
     "loading": "Loading...",
-    "error": "An error occurred"
+    "error": "Error",
+    "save": "Save",
+    "cancel": "Cancel"
   },
   "landing": {
-    "nav": {
-      "features": "Features",
+    "hero": {
+      "badge": "Milliy sertifikat 2026",
+      "title": "Prepare for Milliy sertifikat every day",
+      "titleAccent": "every day",
+      "subtitle": "Daily tasks, streaks, and leaderboard — everything to keep your preparation rhythm and approach the exam with confidence.",
+      "cta": "Start free",
       "how": "How it works",
-      "subjects": "Subjects",
-      "faq": "FAQ"
+      "streakLabel": "Current streak",
+      "days": "days in a row",
+      "todayBadge": "+1 day to streak",
+      "questionLabel": "Question of the day",
+      "questionText": "What is 2² + 3²?",
+      "tagAlgebra": "Algebra",
+      "tagGeometry": "Geometry"
     },
-    "login": "Login",
-    "get_started": "Get started",
     "features": {
-      "title": "Everything you need in one place",
-      "subtitle": "Tools that make your Milliy sertifikat preparation effective",
-      "cards": {
-        "daily_tasks": {
-          "title": "Daily tasks",
-          "description": "A new question every day to solidify your knowledge."
-        },
-        "streaks": {
-          "title": "Streaks",
-          "description": "Study daily, keep your streak alive, stay motivated."
-        },
-        "leaderboard": {
-          "title": "Leaderboard",
-          "description": "Compare with others and climb to the top."
-        },
-        "progress": {
-          "title": "Progress analytics",
-          "description": "Track your results by subject and topic."
-        }
-      }
+      "title": "Everything to keep you on track",
+      "subtitle": "Simple mechanics that turn routine into a habit.",
+      "dailyTitle": "Daily tasks",
+      "dailyDesc": "Short tasks every day — keep the rhythm without overload.",
+      "streakTitle": "Streaks",
+      "streakDesc": "Consecutive days motivate you not to skip lessons.",
+      "leaderboardTitle": "Leaderboard",
+      "leaderboardDesc": "Compare with others and climb the leaderboard.",
+      "analyticsTitle": "Progress analytics",
+      "analyticsDesc": "See strong and weak topics for each subject."
     },
     "how": {
       "title": "How it works",
-      "subtitle": "Start preparing in three simple steps",
-      "steps": {
-        "step1": {
-          "title": "Choose your subject",
-          "description": "Pick one of your Milliy sertifikat subjects."
-        },
-        "step2": {
-          "title": "Answer daily questions",
-          "description": "Solve a fresh set of questions every day."
-        },
-        "step3": {
-          "title": "Track streak and progress",
-          "description": "Follow your results and stay consistent."
-        }
-      },
-      "landing": {
-        "hero": {
-          "badge": "Milliy sertifikat 2026",
-          "title": "Prepare for Milliy sertifikat every day",
-          "subtitle": "Daily tasks, streaks, and leaderboard — everything to keep your preparation rhythm and approach the exam with confidence.",
-          "cta": "Start free",
-          "how": "How it works",
-          "streakLabel": "Current streak",
-          "days": "days in a row",
-          "todayBadge": "+1 day to streak"
-        },
-        "features": {
-          "title": "Everything to keep you on track",
-          "subtitle": "Simple mechanics that turn routine into a habit.",
-          "items": {
-            "daily": {
-              "title": "Daily tasks",
-              "desc": "Short tasks every day — keep the rhythm without overload."
-            },
-            "streak": {
-              "title": "Streaks",
-              "desc": "Consecutive days motivate you not to skip lessons."
-            },
-            "leaderboard": {
-              "title": "Leaderboard",
-              "desc": "Compare with others and climb the leaderboard."
-            },
-            "analytics": {
-              "title": "Progress analytics",
-              "desc": "See strong and weak topics for each subject."
-            }
-          }
-        },
-        "how": {
-          "title": "How it works",
-          "subtitle": "Three steps — and preparation becomes regular.",
-          "steps": {
-            "1": {
-              "title": "Choose a subject",
-              "desc": "Math, physics, English — prepare for what you need."
-            },
-            "2": {
-              "title": "Solve every day",
-              "desc": "One task a day — a small step that keeps the streak."
-            },
-            "3": {
-              "title": "Track progress",
-              "desc": "Streak, leaderboard, and weak topic analytics — all in one place."
-            }
-          }
-        },
-        "subjects": {
-          "title": "Subjects",
-          "subtitle": "Prepare for the certificate in the disciplines you need.",
-          "all": "All subjects",
-          "topics": "topics"
-        },
-        "faq": {
-          "title": "Frequently asked questions",
-          "items": {
-            "q1": "What is Milliy sertifikat?",
-            "a1": "A national certificate that gives advantages when entering universities in Uzbekistan.",
-            "q2": "Is it free?",
-            "a2": "You can start for free. Paid plans give more tasks and analytics."
-          }
-        },
-        "cta": {
-          "title": "Start your streak today",
-          "subtitle": "One task a day — and preparation for Milliy sertifikat becomes a habit.",
-          "button": "Create free account"
-        },
-        "footer": {
-          "tagline": "Daily preparation for Milliy sertifikat.",
-          "nav": "Navigation",
-          "account": "Account",
-          "rights": "All rights reserved."
-        }
-      }
+      "subtitle": "Three steps — and preparation becomes regular.",
+      "step1Title": "Choose a subject",
+      "step1Desc": "Math, physics, English — prepare for what you need.",
+      "step2Title": "Solve every day",
+      "step2Desc": "One task a day — a small step that keeps the streak.",
+      "step3Title": "Track progress",
+      "step3Desc": "Streak, leaderboard, and weak topic analytics — all in one place."
+    },
+    "subjects": {
+      "title": "Subjects",
+      "subtitle": "Prepare for the certificate in the disciplines you need.",
+      "all": "All subjects",
+      "topics": "topics",
+      "math": "Mathematics",
+      "mathDesc": "Algebra, geometry, analysis",
+      "physics": "Physics",
+      "physicsDesc": "Mechanics, electricity, optics",
+      "english": "English",
+      "englishDesc": "Grammar, vocabulary, reading",
+      "chemistry": "Chemistry",
+      "chemistryDesc": "Organic, inorganic, reactions",
+      "biology": "Biology",
+      "biologyDesc": "Cell, genetics, ecology",
+      "history": "History",
+      "historyDesc": "Uzbekistan and world history"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "q1": "What is Milliy sertifikat?",
+      "a1": "A national certificate that gives advantages when entering universities in Uzbekistan.",
+      "q2": "Is it free?",
+      "a2": "You can start for free. Paid plans give more tasks and analytics.",
+      "q3": "What languages are available?",
+      "a3": "Uzbek, Russian, and English — switch in the header.",
+      "q4": "What subjects can I prepare for?",
+      "a4": "Math, physics, English, chemistry, biology, history, and more.",
+      "q5": "How do streaks work?",
+      "a5": "Your streak grows if you come in and solve a task every day. Skip a day — it resets."
+    },
+    "cta": {
+      "title": "Start your streak today",
+      "subtitle": "One task a day — and preparation for Milliy sertifikat becomes a habit.",
+      "button": "Create free account"
+    },
+    "footer": {
+      "tagline": "Daily preparation for Milliy sertifikat.",
+      "nav": "Navigation",
+      "account": "Account",
+      "features": "Features",
+      "how": "How it works",
+      "subjects": "Subjects",
+      "faq": "FAQ",
+      "login": "Login",
+      "register": "Register",
+      "rights": "All rights reserved."
     }
   }
 }
