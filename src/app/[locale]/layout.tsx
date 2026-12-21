@@ -1,13 +1,11 @@
 import { Suspense } from 'react';
-import {setRequestLocale} from 'next-intl/server';
-import {getTranslations} from 'next-intl/server';
-import {hasLocale} from 'next-intl';
-import {notFound} from 'next/navigation';
-import {routing} from '@/i18n/routing';
-import {Providers} from '@/components/providers';
-import {AuthProvider} from '@/context/auth-context';
+import { setRequestLocale, getTranslations } from 'next-intl/server';
+import { hasLocale } from 'next-intl';
+import { notFound } from 'next/navigation';
+import { routing } from '@/i18n/routing';
+import { Providers } from '@/components/providers';
+import { AuthProvider } from '@/context/auth-context';
 import Header from '@/components/header';
-import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 import uzMessages from '@/messages/uz.json';
@@ -22,21 +20,17 @@ const messages = {
 
 type Props = {
   children: React.ReactNode;
-  params: Promise<{locale: string}>;
+  params: Promise<{ locale: string }>;
 };
 
-export default async function LocaleLayout({
-  children,
-  params,
-}: Props) {
-  const {locale} = await params;
+export default async function LocaleLayout({ children, params }: Props) {
+  const { locale } = await params;
 
   if (!hasLocale(routing.locales, locale)) {
     notFound();
   }
 
   const t = await getTranslations('nav');
-
   setRequestLocale(locale);
 
   const nav = {
@@ -50,7 +44,7 @@ export default async function LocaleLayout({
   };
 
   return (
-    <Providers locale={locale} messages={messages[locale]}>
+    <Providers locale={locale} messages={messages[locale as keyof typeof messages]}>
       <Toaster />
       <Suspense fallback={null}>
         <AuthProvider>
