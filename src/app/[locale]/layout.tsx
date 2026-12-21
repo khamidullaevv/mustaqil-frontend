@@ -56,7 +56,7 @@ export default async function LocaleLayout({
         <AuthProvider>
           <div className="flex flex-col min-h-screen bg-background">
             <Header nav={nav} />
-            <main className="flex-1">{children}</main>
+            <main className="min-h-screen">{children}</main>
             <Footer />
           </div>
         </AuthProvider>
