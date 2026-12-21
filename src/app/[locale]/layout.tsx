@@ -7,7 +7,7 @@ import {routing} from '@/i18n/routing';
 import {Providers} from '@/components/providers';
 import {AuthProvider} from '@/context/auth-context';
 import Header from '@/components/header';
-import Footer from '@/components/footer';
+import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 
 import uzMessages from '@/messages/uz.json';
@@ -57,7 +57,6 @@ export default async function LocaleLayout({
           <div className="flex flex-col min-h-screen bg-background">
             <Header nav={nav} />
             <main className="min-h-screen">{children}</main>
-            <Footer />
           </div>
         </AuthProvider>
       </Suspense>
