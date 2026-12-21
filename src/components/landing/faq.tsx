@@ -17,7 +17,7 @@ export async function Faq() {
         <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center transition-colors duration-300">{t('title')}</h2>
       </Reveal>
       <Reveal delay={100}>
-        <div className="mt-10 bg-white/70 dark:bg-white/[0.06] backdrop-blur-lg rounded-2xl border border-white/60 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/10 transition-colors duration-300">
+        <div className="mt-10 bg-white/70 dark:bg-white/6 backdrop-blur-lg rounded-2xl border border-white/60 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/10 transition-colors duration-300">
           {faqs.map((f) => (
             <details key={f.q} className="group">
               <summary className="cursor-pointer list-none font-medium text-slate-900 dark:text-white py-4 px-5 hover:bg-slate-50/70 dark:hover:bg-white/5 transition-colors duration-300 flex justify-between items-center">
