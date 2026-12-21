@@ -79,6 +79,85 @@
           "description": "Natijalarni kuzatib, izchil o'qib boring."
         }
       }
+    },
+
+    "landing": {
+      "hero": {
+        "badge": "Milliy sertifikat 2026",
+        "title": "Milliy sertifikatga har kuni tayyorlaning",
+        "subtitle": "Kundalik topshiriqlar, seriyalar va reyting — imtihonga ishonch bilan tayyorlanish uchun hamma narsa.",
+        "cta": "Bepul boshlash",
+        "how": "Qanday ishlaydi",
+        "streakLabel": "Joriy seriya",
+        "days": "kun ketma-ket",
+        "todayBadge": "+1 kun seriyaga"
+      },
+      "features": {
+        "title": "Tayyorlanishni tashlab ketmaslik uchun hamma narsa",
+        "subtitle": "Oddiy mexanikalar rutinani odatga aylantiradi.",
+        "items": {
+          "daily": {
+            "title": "Kundalik topshiriqlar",
+            "desc": "Har kuni qisqa topshiriqlar — ortiqcha yuklamasdan ritmni ushlab turing."
+          },
+          "streak": {
+            "title": "Seriyalar",
+            "desc": "Ketma-ket kunlar sizni dars qoldirmaslikka undaydi."
+          },
+          "leaderboard": {
+            "title": "Reyting",
+            "desc": "Boshqalar bilan solishtiring va liderlar jadvalida ko'tariling."
+          },
+          "analytics": {
+            "title": "Taraqqiyot tahlili",
+            "desc": "Har bir fan bo'yicha kuchli va zaif mavzularni ko'ring."
+          }
+        }
+      },
+      "how": {
+        "title": "Qanday ishlaydi",
+        "subtitle": "Uch qadam — va tayyorgarlik muntazam bo'ladi.",
+        "steps": {
+          "1": {
+            "title": "Fanni tanlang",
+            "desc": "Matematika, fizika, ingliz tili — kerakli fanga tayyorlaning."
+          },
+          "2": {
+            "title": "Har kuni yeching",
+            "desc": "Kuniga bitta topshiriq — seriyani saqlaydigan kichik qadam."
+          },
+          "3": {
+            "title": "Taraqqiyotni kuzatib boring",
+            "desc": "Seriya, reyting va zaif mavzular tahlili — barchasi bir joyda."
+          }
+        }
+      },
+      "subjects": {
+        "title": "Fanlar",
+        "subtitle": "Kerakli fanlar bo'yicha sertifikatga tayyorlaning.",
+        "all": "Barcha fanlar",
+        "topics": "mavzu"
+      },
+      "faq": {
+        "title": "Tez-tez so'raladigan savollar",
+        "items": {
+          "q1": "Milliy sertifikat nima?",
+          "a1": "O'zbekiston oliy o'quv yurtlariga kirishda afzallik beradigan milliy sertifikat.",
+          "q2": "Bu bepulmi?",
+          "a2": "Bepul boshlash mumkin. Pullik tariflar ko'proq topshiriq va tahlil beradi."
+        }
+      },
+      "cta": {
+        "title": "Bugun seriyani boshlang",
+        "subtitle": "Kuniga bitta topshiriq — va Milliy sertifikatga tayyorgarlik odatga aylanadi.",
+        "button": "Bepul akkaunt yaratish"
+      },
+      "footer": {
+        "tagline": "Har kuni Milliy sertifikatga tayyorgarlik.",
+        "nav": "Navigatsiya",
+        "account": "Akkaunt",
+        "rights": "Barcha huquqlar himoyalangan."
+      }
     }
   }
 }
