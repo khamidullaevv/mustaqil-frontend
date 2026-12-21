@@ -3,7 +3,7 @@
 > next build
 
 ▲ Next.js 16.5.1 (Turbopack)
-✓ Running next.config.mjs took 84ms
+✓ Running next.config.mjs took 79ms
 
 ⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
 
@@ -12,19 +12,19 @@
 
   Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
   Creating an optimized production build ...
-(node:2136) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Yusufbek/Desktop/frontend/tailwind.config.ts?id=1797863216163 is not specified and it doesn't parse as CommonJS.
+(node:19164) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/Yusufbek/Desktop/frontend/tailwind.config.ts?id=1797867561654 is not specified and it doesn't parse as CommonJS.
 Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
 To eliminate this warning, add "type": "module" to \\?\C:\Users\Yusufbek\Desktop\frontend\package.json.
 (Use `node --trace-warnings ...` to show where the warning was created)
-✓ Compiled successfully in 1464ms
+✓ Compiled successfully in 1160ms
   Running TypeScript ...
-  Finished TypeScript in 3.6s ...
+  Finished TypeScript in 3.2s ...
   Collecting page data using 11 workers ...
   Generating static pages using 11 workers (0/24) ...
   Generating static pages using 11 workers (6/24) 
   Generating static pages using 11 workers (12/24) 
   Generating static pages using 11 workers (18/24) 
-✓ Generating static pages using 11 workers (24/24) in 375ms
+✓ Generating static pages using 11 workers (24/24) in 369ms
   Finalizing page optimization ...
 
 Route (app)

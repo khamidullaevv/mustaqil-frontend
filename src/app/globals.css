@@ -139,6 +139,7 @@
   body {
     @apply bg-background text-foreground;
     background-color: var(--color-surface);
+    color: #0f172a;
     font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   }
 }
