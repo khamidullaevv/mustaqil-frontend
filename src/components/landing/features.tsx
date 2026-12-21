@@ -1,0 +1,35 @@
+import { CalendarCheck, Flame, Trophy, BarChart3 } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+
+const features = [
+  { icon: CalendarCheck, title: 'Ежедневные задания', desc: 'Короткие задания каждый день — держишь ритм без перегрузки.', color: 'bg-brand-50 text-brand-600' },
+  { icon: Flame, title: 'Стрики', desc: 'Серия дней подряд мотивирует не пропускать занятия.', color: 'bg-accent-100 text-accent-600' },
+  { icon: Trophy, title: 'Рейтинг', desc: 'Сравнивай себя с другими и поднимайся в таблице лидеров.', color: 'bg-brand-50 text-brand-600' },
+  { icon: BarChart3, title: 'Аналитика прогресса', desc: 'Видишь сильные и слабые темы по каждому предмету.', color: 'bg-accent-100 text-accent-600' },
+];
+
+export function Features() {
+  return (
+    <section id="features" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <Reveal>
+        <div className="text-center max-w-2xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Всё, чтобы не бросить подготовку</h2>
+          <p className="mt-3 text-slate-600">Простые механики, которые превращают рутину в привычку.</p>
+        </div>
+      </Reveal>
+      <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {features.map((f, i) => (
+          <Reveal key={f.title} delay={i * 100}>
+            <div className="bg-white/70 backdrop-blur-lg rounded-2xl border border-white/60 shadow-sm p-6 hover:shadow-xl hover:-translate-y-1 transition-all duration-200">
+              <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${f.color}`}>
+                <f.icon className="w-5 h-5" />
+              </div>
+              <h3 className="mt-4 font-semibold text-slate-900">{f.title}</h3>
+              <p className="mt-2 text-sm text-slate-600">{f.desc}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
