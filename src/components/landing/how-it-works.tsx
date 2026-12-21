@@ -11,8 +11,8 @@ export function HowItWorks() {
     <section id="how" className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
       <Reveal>
         <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900">Как это работает</h2>
-          <p className="mt-3 text-slate-600">Три шага — и подготовка становится регулярной.</p>
+          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Как это работает</h2>
+          <p className="mt-3 text-slate-600 dark:text-slate-300">Три шага — и подготовка становится регулярной.</p>
         </div>
       </Reveal>
       <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -23,8 +23,8 @@ export function HowItWorks() {
                 {s.n}
               </div>
               <div>
-                <h3 className="font-semibold text-slate-900">{s.title}</h3>
-                <p className="mt-1 text-sm text-slate-600">{s.desc}</p>
+                <h3 className="font-semibold text-slate-900 dark:text-white">{s.title}</h3>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{s.desc}</p>
               </div>
             </div>
           </Reveal>
