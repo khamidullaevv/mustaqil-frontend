@@ -10,7 +10,6 @@ import { SubjectMarquee } from '@/components/landing/subject-marquee';
 import { SubjectsPreview } from '@/components/landing/subjects-preview';
 import { Faq } from '@/components/landing/faq';
 import { CtaBanner } from '@/components/landing/cta-banner';
-import { Footer } from '@/components/landing/footer';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
