@@ -34,6 +34,10 @@ export default async function RegisterPage({
         password: auth('password'),
         register_button: auth('register_button'),
         login_link: auth('login_link'),
+        register_subtitle: auth('register_subtitle'),
+        username_placeholder: auth('username_placeholder'),
+        password_placeholder: auth('password_placeholder'),
+        email_placeholder: auth('email_placeholder'),
       }}
       common={{ error: common('error') }}
       validation={{
