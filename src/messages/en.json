@@ -14,6 +14,39 @@
     "save": "Save",
     "cancel": "Cancel"
   },
+  "validation": {
+    "username_required": "Username is required",
+    "password_required": "Password is required"
+  },
+  "error": {
+    "invalid_credentials": "Invalid username or password"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "username": "Username",
+    "password": "Password",
+    "email": "Email",
+    "login_button": "Sign in",
+    "register_button": "Sign up",
+    "login_link": "Already have an account? Sign in",
+    "register_link": "Don't have an account? Sign up",
+    "login_subtitle": "Welcome back! Keep your streak going",
+    "register_subtitle": "Create an account and start your streak today",
+    "username_placeholder": "Enter username",
+    "password_placeholder": "Enter password",
+    "email_placeholder": "Enter email (optional)",
+    "quotes": {
+      "q1Title": "Keep your streak",
+      "q1Text": "One task a day — and preparation for Milliy sertifikat becomes a habit, not a routine.",
+      "q2Title": "Compete",
+      "q2Text": "Climb the leaderboard and compare yourself with other students.",
+      "q3Title": "Study by subject",
+      "q3Text": "Math, physics, English — prepare for what you actually need.",
+      "q4Title": "See your progress",
+      "q4Text": "Weak topic analytics shows where you grow and where you still need to work."
+    }
+  },
   "landing": {
     "hero": {
       "badge": "Milliy sertifikat 2026",
@@ -99,19 +132,6 @@
       "login": "Login",
       "register": "Register",
       "rights": "All rights reserved."
-    },
-    "login_subtitle": "Welcome back! Keep your streak going",
-    "username_placeholder": "Enter username",
-    "password_placeholder": "Enter password",
-    "quotes": {
-      "q1Title": "Keep your streak",
-      "q1Text": "One task a day — and preparation for Milliy sertifikat becomes a habit, not a routine.",
-      "q2Title": "Compete",
-      "q2Text": "Climb the leaderboard and compare yourself with other students.",
-      "q3Title": "Study by subject",
-      "q3Text": "Math, physics, English — prepare for what you actually need.",
-      "q4Title": "See your progress",
-      "q4Text": "Weak topic analytics shows where you grow and where you still need to work."
     }
   }
 }
