@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/auth-context';
+import { QuoteCarousel, type Quote } from '@/components/landing/quote-carousel';
 
 interface LoginFormProps {
   auth: {
@@ -43,7 +44,7 @@ export function LoginForm({ auth, common, validation, error, locale }: LoginForm
   const { login: authLogin } = useAuth();
   const t = useTranslations('auth.quotes');
 
-  const quotes = [
+  const quotes: Quote[] = [
     { icon: Flame, title: t('q1Title'), text: t('q1Text') },
     { icon: Trophy, title: t('q2Title'), text: t('q2Text') },
     { icon: BookOpen, title: t('q3Title'), text: t('q3Text') },
@@ -186,52 +187,10 @@ export function LoginForm({ auth, common, validation, error, locale }: LoginForm
           </div>
         </div>
 
-        <div className="hidden lg:block relative h-[520px]">
+        <div className="hidden lg:block">
           <QuoteCarousel quotes={quotes} />
         </div>
       </div>
-    </div>
-  );
-}
-
-function QuoteCarousel({ quotes }: { quotes: { icon: React.ComponentType<{ className?: string }>; title: string; text: string }[] }) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setIndex((i) => (i + 1) % quotes.length), 4000);
-    return () => clearInterval(id);
-  }, [quotes.length]);
-
-  return (
-    <div className="relative w-full h-full flex items-center justify-center">
-      {quotes.map((q, i) => {
-        const Icon = q.icon;
-        const isActive = i === index;
-        return (
-          <div
-            key={i}
-            className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-out ${
-              isActive ? 'opacity-100 translate-y-0 scale-100' : 'opacity-0 translate-y-6 scale-95 pointer-events-none'
-            }`}
-          >
-            <div className="w-full max-w-md bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl rounded-3xl border border-white/60 dark:border-white/10 shadow-2xl p-8">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-600 to-accent-500 flex items-center justify-center text-white shadow-lg mb-5">
-                <Icon className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white transition-colors duration-300">{q.title}</h3>
-              <p className="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed transition-colors duration-300">{q.text}</p>
-              <div className="mt-6 flex gap-1.5">
-                {quotes.map((_, dot) => (
-                  <span
-                    key={dot}
-                    className={`h-1.5 rounded-full transition-all duration-500 ${dot === index ? 'w-6 bg-brand-500' : 'w-1.5 bg-slate-300 dark:bg-white/20'}`}
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        );
-      })}
     </div>
   );
 }
