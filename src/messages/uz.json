@@ -14,6 +14,39 @@
     "save": "Saqlash",
     "cancel": "Bekor qilish"
   },
+  "validation": {
+    "username_required": "Foydalanuvchi nomi kiritilishi shart",
+    "password_required": "Parol kiritilishi shart"
+  },
+  "error": {
+    "invalid_credentials": "Noto'g'ri foydalanuvchi nomi yoki parol"
+  },
+  "auth": {
+    "login": "Kirish",
+    "register": "Ro'yxatdan o'tish",
+    "username": "Foydalanuvchi nomi",
+    "password": "Parol",
+    "email": "Elektron pochta",
+    "login_button": "Kirish",
+    "register_button": "Ro'yxatdan o'tish",
+    "login_link": "Allaqachon akkauntingiz bormi? Kirish",
+    "register_link": "Akkauntingiz yo'qmi? Ro'yxatdan o'tish",
+    "login_subtitle": "Xush kelibsiz! Seriyani davom ettiring",
+    "register_subtitle": "Hisob yarating va bugun seriyani boshlang",
+    "username_placeholder": "Foydalanuvchi nomini kiriting",
+    "password_placeholder": "Parolni kiriting",
+    "email_placeholder": "Emailni kiriting (ixtiyoriy)",
+    "quotes": {
+      "q1Title": "Seriyani saqlang",
+      "q1Text": "Kuniga bitta topshiriq — va Milliy sertifikatga tayyorgarlik odatga aylanadi.",
+      "q2Title": "Raqobat qiling",
+      "q2Text": "Liderlar jadvalida ko'tariling va boshqa o'quvchilar bilan solishtiring.",
+      "q3Title": "Fanlar bo'yicha o'rganing",
+      "q3Text": "Matematika, fizika, ingliz tili — o'zingizga kerakli fanga tayyorlaning.",
+      "q4Title": "Taraqqiyotni ko'ring",
+      "q4Text": "Zaif mavzular tahlili qayerda o'sayotganingizni va qayerda ishlash kerakligini ko'rsatadi."
+    }
+  },
   "landing": {
     "hero": {
       "badge": "Milliy sertifikat 2026",
@@ -99,19 +132,6 @@
       "login": "Kirish",
       "register": "Ro'yxatdan o'tish",
       "rights": "Barcha huquqlar himoyalangan."
-    },
-    "login_subtitle": "Xush kelibsiz! Seriyani davom ettiring",
-    "username_placeholder": "Foydalanuvchi nomini kiriting",
-    "password_placeholder": "Parolni kiriting",
-    "quotes": {
-      "q1Title": "Seriyani saqlang",
-      "q1Text": "Kuniga bitta topshiriq — va Milliy sertifikatga tayyorgarlik odatga aylanadi.",
-      "q2Title": "Raqobat qiling",
-      "q2Text": "Liderlar jadvalida ko'tariling va boshqa o'quvchilar bilan solishtiring.",
-      "q3Title": "Fanlar bo'yicha o'rganing",
-      "q3Text": "Matematika, fizika, ingliz tili — o'zingizga kerakli fanga tayyorlaning.",
-      "q4Title": "Taraqqiyotni ko'ring",
-      "q4Text": "Zaif mavzular tahlili qayerda o'sayotganingizni va qayerda ishlash kerakligini ko'rsatadi."
     }
   }
 }
