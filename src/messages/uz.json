@@ -99,6 +99,19 @@
       "login": "Kirish",
       "register": "Ro'yxatdan o'tish",
       "rights": "Barcha huquqlar himoyalangan."
+    },
+    "login_subtitle": "Xush kelibsiz! Seriyani davom ettiring",
+    "username_placeholder": "Foydalanuvchi nomini kiriting",
+    "password_placeholder": "Parolni kiriting",
+    "quotes": {
+      "q1Title": "Seriyani saqlang",
+      "q1Text": "Kuniga bitta topshiriq — va Milliy sertifikatga tayyorgarlik odatga aylanadi.",
+      "q2Title": "Raqobat qiling",
+      "q2Text": "Liderlar jadvalida ko'tariling va boshqa o'quvchilar bilan solishtiring.",
+      "q3Title": "Fanlar bo'yicha o'rganing",
+      "q3Text": "Matematika, fizika, ingliz tili — o'zingizga kerakli fanga tayyorlaning.",
+      "q4Title": "Taraqqiyotni ko'ring",
+      "q4Text": "Zaif mavzular tahlili qayerda o'sayotganingizni va qayerda ishlash kerakligini ko'rsatadi."
     }
   }
 }
