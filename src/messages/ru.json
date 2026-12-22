@@ -16,7 +16,8 @@
   },
   "validation": {
     "username_required": "Введите имя пользователя",
-    "password_required": "Введите пароль"
+    "password_required": "Введите пароль",
+    "password_min": "Пароль должен быть не менее 8 символов"
   },
   "error": {
     "invalid_credentials": "Неверное имя пользователя или пароль"
@@ -132,11 +133,6 @@
       "login": "Войти",
       "register": "Регистрация",
       "rights": "Все права защищены."
-    },
-    "validation": {
-      "username_required": "Введите имя пользователя",
-      "password_required": "Введите пароль",
-      "password_min": "Пароль должен быть не менее 8 символов"
     }
   }
 }
