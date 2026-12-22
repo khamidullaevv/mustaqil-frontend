@@ -16,7 +16,8 @@
   },
   "validation": {
     "username_required": "Username is required",
-    "password_required": "Password is required"
+    "password_required": "Password is required",
+    "password_min": "Password must be at least 8 characters"
   },
   "error": {
     "invalid_credentials": "Invalid username or password"
@@ -132,11 +133,6 @@
       "login": "Login",
       "register": "Register",
       "rights": "All rights reserved."
-    },
-    "validation": {
-      "username_required": "Username is required",
-      "password_required": "Password is required",
-      "password_min": "Password must be at least 8 characters"
     }
   }
 }
