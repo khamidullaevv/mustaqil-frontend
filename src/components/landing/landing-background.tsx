@@ -3,7 +3,7 @@
 export function LandingBackground() {
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-brand-50 dark:from-slate-950 dark:via-slate-900 dark:to-brand-950" />
+      <div className="absolute inset-0 bg-linear-to-br from-slate-50 via-white to-brand-50 dark:from-slate-950 dark:via-slate-900 dark:to-brand-950" />
       <div
         className="absolute inset-0 opacity-[0.04] dark:opacity-[0.07] text-slate-900 dark:text-white"
         style={{
