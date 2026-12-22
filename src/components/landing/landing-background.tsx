@@ -13,7 +13,7 @@ export function LandingBackground() {
         }}
       />
       <div className="absolute -top-40 -right-40 w-160 h-160 bg-brand-400/20 dark:bg-brand-500/20 rounded-full blur-3xl animate-blob" />
-      <div className="absolute top-1/3 -left-40 w-xl h-144 bg-accent-400/20 dark:bg-accent-500/15 rounded-full blur-3xl animate-blob animation-delay-2000" />
+      <div className="absolute top-1/3 -left-40 w-xl h-36rem bg-accent-400/20 dark:bg-accent-500/15 rounded-full blur-3xl animate-blob animation-delay-2000" />
       <div className="absolute bottom-0 right-1/4 w-lg h-128 bg-purple-400/15 dark:bg-purple-500/15 rounded-full blur-3xl animate-blob animation-delay-4000" />
     </div>
   );
