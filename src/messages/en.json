@@ -133,6 +133,21 @@
       "login": "Login",
       "register": "Register",
       "rights": "All rights reserved."
-    }
+    },
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "subjects": "Subjects",
+      "faq": "FAQ",
+      "login": "Login",
+      "start": "Get started",
+      "dashboard": "Dashboard"
+    },
+    "chips": {
+      "languages": "3 languages",
+      "subjects": "6 subjects",
+      "exam": "Milliy sertifikat 2026"
+    },
+    "questionsInBase": "Questions in base"
   }
 }
