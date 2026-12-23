@@ -6,10 +6,10 @@ export async function Features() {
   const t = await getTranslations('landing.features');
 
   const features = [
-    { icon: CalendarCheck, title: t('dailyTitle'), desc: t('dailyDesc'), color: 'from-brand-500/20 to-brand-500/5 text-brand-300' },
-    { icon: Flame, title: t('streakTitle'), desc: t('streakDesc'), color: 'from-accent-500/20 to-accent-500/5 text-accent-300' },
-    { icon: Trophy, title: t('leaderboardTitle'), desc: t('leaderboardDesc'), color: 'from-fuchsia-500/20 to-fuchsia-500/5 text-fuchsia-300' },
-    { icon: BarChart3, title: t('analyticsTitle'), desc: t('analyticsDesc'), color: 'from-purple-500/20 to-purple-500/5 text-purple-300' },
+    { icon: CalendarCheck, title: t('dailyTitle'), desc: t('dailyDesc'), glow: 'from-brand-500/30 to-brand-500/5 text-brand-300', border: 'hover:border-brand-400/40' },
+    { icon: Flame, title: t('streakTitle'), desc: t('streakDesc'), glow: 'from-accent-500/30 to-accent-500/5 text-accent-300', border: 'hover:border-accent-400/40' },
+    { icon: Trophy, title: t('leaderboardTitle'), desc: t('leaderboardDesc'), glow: 'from-fuchsia-500/30 to-fuchsia-500/5 text-fuchsia-300', border: 'hover:border-fuchsia-400/40' },
+    { icon: BarChart3, title: t('analyticsTitle'), desc: t('analyticsDesc'), glow: 'from-purple-500/30 to-purple-500/5 text-purple-300', border: 'hover:border-purple-400/40' },
   ];
 
   return (
@@ -23,12 +23,14 @@ export async function Features() {
       <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {features.map((f, i) => (
           <Reveal key={f.title} delay={i * 100}>
-            <div className="group bg-white/[0.04] backdrop-blur-xl rounded-2xl border border-white/10 p-6 hover:border-white/20 hover:bg-white/[0.07] hover:-translate-y-1 transition-all duration-300">
-              <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${f.color} flex items-center justify-center`}>
+            <div className={`group relative bg-white/[0.04] backdrop-blur-xl rounded-2xl border border-white/10 p-6 transition-all duration-300 hover:-translate-y-2 hover:bg-white/[0.07] ${f.border}`}>
+              {/* свечение при ховере */}
+              <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${f.glow} opacity-0 group-hover:opacity-100 blur-xl transition-opacity duration-500 pointer-events-none`} />
+              <div className={`relative w-11 h-11 rounded-xl bg-gradient-to-br ${f.glow} flex items-center justify-center`}>
                 <f.icon className="w-5 h-5" />
               </div>
-              <h3 className="mt-4 font-semibold text-white">{f.title}</h3>
-              <p className="mt-2 text-sm text-slate-300">{f.desc}</p>
+              <h3 className="relative mt-4 font-semibold text-white">{f.title}</h3>
+              <p className="relative mt-2 text-sm text-slate-300">{f.desc}</p>
             </div>
           </Reveal>
         ))}
