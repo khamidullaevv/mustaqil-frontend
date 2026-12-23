@@ -133,6 +133,21 @@
       "login": "Kirish",
       "register": "Ro'yxatdan o'tish",
       "rights": "Barcha huquqlar himoyalangan."
-    }
+    },
+    "nav": {
+      "features": "Imkoniyatlar",
+      "how": "Qanday ishlaydi",
+      "subjects": "Fanlar",
+      "faq": "FAQ",
+      "login": "Kirish",
+      "start": "Boshlash",
+      "dashboard": "Boshqaruv paneli"
+    },
+    "chips": {
+      "languages": "3 til",
+      "subjects": "6 fan",
+      "exam": "Milliy sertifikat 2026"
+    },
+    "questionsInBase": "Bazadagi savollar"
   }
 }
