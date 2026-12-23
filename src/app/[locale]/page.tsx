@@ -9,6 +9,8 @@ import { HowItWorks } from '@/components/landing/how-it-works';
 import { SubjectsPreview } from '@/components/landing/subjects-preview';
 import { Faq } from '@/components/landing/faq';
 import { CtaBanner } from '@/components/landing/cta-banner';
+import { SubjectMarquee } from '@/components/landing/subjects-marquee';
+import { Footer } from '@/components/footer';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
