@@ -14,17 +14,18 @@ export async function Faq() {
   return (
     <section id="faq" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
       <Reveal>
-        <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white text-center transition-colors duration-300">{t('title')}</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-white text-center">{t('title')}</h2>
       </Reveal>
+
       <Reveal delay={100}>
-        <div className="mt-10 bg-white/70 dark:bg-white/6 backdrop-blur-lg rounded-2xl border border-white/60 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/10 transition-colors duration-300">
+        <div className="mt-10 bg-white/[0.04] backdrop-blur-xl rounded-2xl border border-white/10 divide-y divide-white/10">
           {faqs.map((f) => (
             <details key={f.q} className="group">
-              <summary className="cursor-pointer list-none font-medium text-slate-900 dark:text-white py-4 px-5 hover:bg-slate-50/70 dark:hover:bg-white/5 transition-colors duration-300 flex justify-between items-center">
+              <summary className="cursor-pointer list-none font-medium text-white py-4 px-5 hover:bg-white/[0.04] transition-colors duration-300 flex justify-between items-center">
                 {f.q}
                 <span className="text-slate-400 group-open:rotate-45 transition-transform duration-300 text-xl">+</span>
               </summary>
-              <p className="px-5 pb-4 text-sm text-slate-600 dark:text-slate-300 transition-colors duration-300">{f.a}</p>
+              <p className="px-5 pb-4 text-sm text-slate-300">{f.a}</p>
             </details>
           ))}
         </div>
