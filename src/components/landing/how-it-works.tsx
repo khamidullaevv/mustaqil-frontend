@@ -22,8 +22,8 @@ export async function HowItWorks() {
         <div className="hidden md:block absolute top-7 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-white/15 to-transparent" />
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 120}>
-            <div className="relative flex md:flex-col items-start md:items-center gap-4 md:text-center">
-              <div className="relative w-14 h-14 rounded-full bg-[#0a0f2a] border border-white/15 flex items-center justify-center text-white font-bold shadow-[0_0_30px_-10px_rgba(99,102,241,0.8)] transition-transform duration-300 hover:scale-110">
+            <div className="relative flex md:flex-col items-start md:items-center gap-4 md:text-center group">
+              <div className="relative w-14 h-14 rounded-full bg-[#08061f] border border-white/15 flex items-center justify-center text-white font-bold shadow-[0_0_30px_-10px_rgba(99,102,241,0.8)] transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_40px_-8px_rgba(168,85,247,0.9)]">
                 <span className="bg-gradient-to-r from-brand-300 to-fuchsia-300 bg-clip-text text-transparent">{s.n}</span>
               </div>
               <div>
