@@ -181,3 +181,10 @@
   100% { transform: translateX(-50%); }
 }
 .animate-marquee { animation: marquee 25s linear infinite; }
+
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
+.animate-spin-slow-reverse { animation: spin-slow 90s linear infinite reverse; }
