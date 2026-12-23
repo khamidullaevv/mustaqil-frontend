@@ -133,6 +133,21 @@
       "login": "Войти",
       "register": "Регистрация",
       "rights": "Все права защищены."
-    }
+    },
+    "nav": {
+      "features": "Возможности",
+      "how": "Как это работает",
+      "subjects": "Предметы",
+      "faq": "FAQ",
+      "login": "Войти",
+      "start": "Начать",
+      "dashboard": "Дашборд"
+    },
+    "chips": {
+      "languages": "3 языка",
+      "subjects": "6 предметов",
+      "exam": "Milliy sertifikat 2026"
+    },
+    "questionsInBase": "Вопросов в базе"
   }
 }

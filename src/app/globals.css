@@ -211,3 +211,18 @@
 }
 .animate-comet { animation: comet 9s linear infinite; }
 .animation-delay-3000 { animation-delay: 3s; }
+
+/* Медленные орбиты */
+@keyframes spin-slow {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 80s linear infinite; }
+.animate-spin-slow-reverse { animation: spin-slow 120s linear infinite reverse; }
+
+/* Дыхание света */
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.06); }
+}
+.animate-breathe { animation: breathe 8s ease-in-out infinite; }
