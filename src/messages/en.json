@@ -49,6 +49,15 @@
     }
   },
   "landing": {
+    "nav": {
+      "features": "Features",
+      "how": "How it works",
+      "subjects": "Subjects",
+      "faq": "FAQ",
+      "login": "Login",
+      "start": "Get started",
+      "dashboard": "Dashboard"
+    },
     "hero": {
       "badge": "Milliy sertifikat 2026",
       "title": "Prepare for Milliy sertifikat every day",
@@ -62,7 +71,13 @@
       "questionLabel": "Question of the day",
       "questionText": "What is 2² + 3²?",
       "tagAlgebra": "Algebra",
-      "tagGeometry": "Geometry"
+      "tagGeometry": "Geometry",
+      "chips": {
+        "languages": "3 languages",
+        "subjects": "6 subjects",
+        "exam": "Milliy sertifikat 2026"
+      },
+      "questionsInBase": "Questions in base"
     },
     "features": {
       "title": "Everything to keep you on track",
@@ -133,21 +148,6 @@
       "login": "Login",
       "register": "Register",
       "rights": "All rights reserved."
-    },
-    "nav": {
-      "features": "Features",
-      "how": "How it works",
-      "subjects": "Subjects",
-      "faq": "FAQ",
-      "login": "Login",
-      "start": "Get started",
-      "dashboard": "Dashboard"
-    },
-    "chips": {
-      "languages": "3 languages",
-      "subjects": "6 subjects",
-      "exam": "Milliy sertifikat 2026"
-    },
-    "questionsInBase": "Questions in base"
+    }
   }
 }
