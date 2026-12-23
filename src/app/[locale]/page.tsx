@@ -2,15 +2,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { hasLocale } from 'next-intl';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
-import { LandingBackground } from '@/components/landing/landing-background';
+import { CosmicBackground } from '@/components/landing/cosmic-background';
 import { Hero } from '@/components/landing/hero';
 import { Features } from '@/components/landing/features';
 import { HowItWorks } from '@/components/landing/how-it-works';
-import { SubjectsMarquee } from '@/components/landing/subjects-marquee';
 import { SubjectsPreview } from '@/components/landing/subjects-preview';
 import { Faq } from '@/components/landing/faq';
 import { CtaBanner } from '@/components/landing/cta-banner';
-import { Footer } from '@/components/footer';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -28,16 +26,16 @@ export default async function LocalePage({
   setRequestLocale(locale);
 
   return (
-    <>
-      <LandingBackground />
+    <div className="relative min-h-screen text-white">
+      <CosmicBackground />
       <Hero locale={locale} />
       <Features />
       <HowItWorks />
-      <SubjectsMarquee />
+      <SubjectMarquee />
       <SubjectsPreview locale={locale} />
       <Faq />
       <CtaBanner locale={locale} />
       <Footer locale={locale} />
-    </>
+    </div>
   );
 }
