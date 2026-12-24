@@ -225,7 +225,7 @@ export async function SubjectsPreview({ locale }: { locale: string }) {
           })}
         </div>
 
-        <div className="mt-14 flex justify-center lg:mt-20">
+        <div className="mt-14 flex justify-center align-center lg:mt-20">
           <Link
             href={`/${locale}/subjects`}
             className="group inline-flex h-11 items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-5 text-sm font-medium text-slate-200 transition-[border-color,background-color,color] duration-300 hover:border-ion-300/40 hover:bg-ion-300/[0.06] hover:text-white"
