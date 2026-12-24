@@ -148,6 +148,18 @@
       "login": "Login",
       "register": "Register",
       "rights": "All rights reserved."
+    },
+    "marquee": {
+      "algebra": "Algebra",
+      "geometry": "Geometry",
+      "native": "Native language",
+      "informatics": "Informatics",
+      "math": "Mathematics",
+      "physics": "Physics",
+      "english": "English",
+      "chemistry": "Chemistry",
+      "biology": "Biology",
+      "history": "History"
     }
   }
 }
