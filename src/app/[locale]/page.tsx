@@ -28,16 +28,18 @@ export default async function LocalePage({
   setRequestLocale(locale);
 
   return (
-    <div className="relative min-h-screen text-white">
+    <div className="dark relative isolate min-h-screen overflow-x-clip bg-void text-white">
       <CosmicBackground />
-      <Hero locale={locale} />
-      <Features />
-      <HowItWorks />
-      <SubjectMarquee />
-      <SubjectsPreview locale={locale} />
-      <Faq />
-      <CtaBanner locale={locale} />
-      <Footer locale={locale} />
+      <div className="relative z-10">
+        <Hero locale={locale} />
+        <Features />
+        <HowItWorks />
+        <SubjectMarquee />
+        <SubjectsPreview locale={locale} />
+        <Faq />
+        <CtaBanner locale={locale} />
+        <Footer locale={locale} />
+      </div>
     </div>
   );
 }
