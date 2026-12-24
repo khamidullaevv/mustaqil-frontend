@@ -49,6 +49,15 @@
     }
   },
   "landing": {
+    "nav": {
+      "features": "Возможности",
+      "how": "Как это работает",
+      "subjects": "Предметы",
+      "faq": "FAQ",
+      "login": "Войти",
+      "start": "Начать",
+      "dashboard": "Дашборд"
+    },
     "hero": {
       "badge": "Milliy sertifikat 2026",
       "title": "Готовься к Milliy sertifikat каждый день",
@@ -62,7 +71,13 @@
       "questionLabel": "Вопрос дня",
       "questionText": "Чему равно 2² + 3²?",
       "tagAlgebra": "Алгебра",
-      "tagGeometry": "Геометрия"
+      "tagGeometry": "Геометрия",
+      "chips": {
+        "languages": "3 языка",
+        "subjects": "6 предметов",
+        "exam": "Milliy sertifikat 2026"
+      },
+      "questionsInBase": "Вопросов в базе"
     },
     "features": {
       "title": "Всё, чтобы не бросить подготовку",
@@ -133,21 +148,6 @@
       "login": "Войти",
       "register": "Регистрация",
       "rights": "Все права защищены."
-    },
-    "nav": {
-      "features": "Возможности",
-      "how": "Как это работает",
-      "subjects": "Предметы",
-      "faq": "FAQ",
-      "login": "Войти",
-      "start": "Начать",
-      "dashboard": "Дашборд"
-    },
-    "chips": {
-      "languages": "3 языка",
-      "subjects": "6 предметов",
-      "exam": "Milliy sertifikat 2026"
-    },
-    "questionsInBase": "Вопросов в базе"
+    }
   }
 }
