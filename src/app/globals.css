@@ -226,3 +226,11 @@
   50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.06); }
 }
 .animate-breathe { animation: breathe 8s ease-in-out infinite; }
+
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #111111;
+  --gold: #f5c518;
+  --gold-soft: #d4a80a;
+  --line: rgba(255, 255, 255, 0.08);
+}
