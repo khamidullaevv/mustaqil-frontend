@@ -16,11 +16,7 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function LocalePage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function LocalePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) {
     notFound();
@@ -32,9 +28,9 @@ export default async function LocalePage({
       <CosmicBackground />
       <div className="relative z-10">
         <Hero locale={locale} />
-        <Features />
-        <HowItWorks />
-        <SubjectMarquee />
+        <Features locale={locale} />
+        <HowItWorks locale={locale} />
+        <SubjectMarquee locale={locale} />
         <SubjectsPreview locale={locale} />
         <Faq />
         <CtaBanner locale={locale} />
