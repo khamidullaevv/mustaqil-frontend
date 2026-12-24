@@ -39,36 +39,34 @@ export default function LanguageSwitcher() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 h-9 px-2.5 rounded-full text-sm font-medium
-          bg-white/50 dark:bg-white/10 border border-white/60 dark:border-white/20
-          backdrop-blur text-slate-700 dark:text-slate-200
-          hover:bg-white/80 dark:hover:bg-white/15 hover:scale-105
-          transition-all duration-300"
+        className="flex h-9 items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-2.5 text-sm font-medium text-slate-200 backdrop-blur transition-all duration-300 hover:border-white/20 hover:bg-white/[0.08]"
         aria-label="Change language"
       >
-        <Globe className="w-4 h-4" />
+        <Globe className="h-4 w-4" />
         <span>{current.short}</span>
-        <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-300 ${
+            open ? 'rotate-180' : ''
+          }`}
+        />
       </button>
 
       <div
-        className={`absolute right-0 mt-2 w-40 origin-top-right rounded-xl
-          bg-white/90 dark:bg-slate-900/90 backdrop-blur-xl
-          border border-white/60 dark:border-white/10 shadow-xl
-          transition-all duration-200
-          ${open ? 'opacity-100 scale-100 translate-y-0 pointer-events-auto' : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'}`}
+        className={`absolute right-0 mt-2 w-40 origin-top-right rounded-xl border border-white/10 bg-[#080812]/95 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl transition-all duration-200 ${
+          open
+            ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+            : 'pointer-events-none -translate-y-2 scale-95 opacity-0'
+        }`}
       >
         <div className="p-1.5">
           {locales.map((l) => (
             <button
               key={l.code}
               onClick={() => switchTo(l.code)}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm
-                text-slate-700 dark:text-slate-200
-                hover:bg-brand-50 dark:hover:bg-white/10 transition-colors"
+              className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm text-slate-300 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <span>{l.label}</span>
-              {l.code === locale && <Check className="w-4 h-4 text-brand-600 dark:text-accent-400" />}
+              {l.code === locale && <Check className="h-4 w-4 text-accent-300" />}
             </button>
           ))}
         </div>
