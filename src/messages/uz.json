@@ -49,6 +49,15 @@
     }
   },
   "landing": {
+    "nav": {
+      "features": "Imkoniyatlar",
+      "how": "Qanday ishlaydi",
+      "subjects": "Fanlar",
+      "faq": "FAQ",
+      "login": "Kirish",
+      "start": "Boshlash",
+      "dashboard": "Boshqaruv paneli"
+    },
     "hero": {
       "badge": "Milliy sertifikat 2026",
       "title": "Milliy sertifikatga har kuni tayyorlaning",
@@ -62,7 +71,13 @@
       "questionLabel": "Kun savoli",
       "questionText": "2² + 3² nechaga teng?",
       "tagAlgebra": "Algebra",
-      "tagGeometry": "Geometriya"
+      "tagGeometry": "Geometriya",
+      "chips": {
+        "languages": "3 til",
+        "subjects": "6 fan",
+        "exam": "Milliy sertifikat 2026"
+      },
+      "questionsInBase": "Bazadagi savollar"
     },
     "features": {
       "title": "Tayyorlanishni tashlab ketmaslik uchun hamma narsa",
@@ -112,7 +127,7 @@
       "a2": "Bepul boshlash mumkin. Pullik tariflar ko'proq topshiriq va tahlil beradi.",
       "q3": "Sayt qaysi tillarda?",
       "a3": "O'zbek, rus va ingliz tillari — sarlavhadagi almashtirgich.",
-      "q4": "Qaysi fanlarga tayyorlanish mumkin?",
+      "q4": "Qaysi fanlarga tayyoranlanish mumkin?",
       "a4": "Matematika, fizika, ingliz tili, kimyo, biologiya, tarix va boshqalar.",
       "q5": "Seriyalar qanday ishlaydi?",
       "a5": "Har kuni kirib topshiriq yechsangiz seriya o'sadi. Bir kun tashlab ketsangiz — nolga tushadi."
@@ -133,21 +148,6 @@
       "login": "Kirish",
       "register": "Ro'yxatdan o'tish",
       "rights": "Barcha huquqlar himoyalangan."
-    },
-    "nav": {
-      "features": "Imkoniyatlar",
-      "how": "Qanday ishlaydi",
-      "subjects": "Fanlar",
-      "faq": "FAQ",
-      "login": "Kirish",
-      "start": "Boshlash",
-      "dashboard": "Boshqaruv paneli"
-    },
-    "chips": {
-      "languages": "3 til",
-      "subjects": "6 fan",
-      "exam": "Milliy sertifikat 2026"
-    },
-    "questionsInBase": "Bazadagi savollar"
+    }
   }
 }
