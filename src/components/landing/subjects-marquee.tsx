@@ -69,7 +69,7 @@ export async function SubjectMarquee({ locale }: { locale: string }) {
   const items: Item[] = keys.map((k) => ({ label: t(k), color: COLORS[k] }));
 
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.012] py-6">
+    <section className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.012] py-4 sm:py-16">
       <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-void to-transparent" />
       <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-void to-transparent" />
 
@@ -78,12 +78,9 @@ export async function SubjectMarquee({ locale }: { locale: string }) {
       </div>
 
       <div style={{ perspective: '900px' }} className="relative">
-        <div className="space-y-4">
-          <div style={{ transform: 'rotateX(10deg) rotateZ(-1.5deg)' }}>
-            <MarqueeRow items={items} duration={40} />
-          </div>
-          <div style={{ transform: 'rotateX(10deg) rotateZ(1.5deg)' }}>
-            <MarqueeRow items={items} duration={56} reverse offset={0.4} />
+        <div className="space-y-1">
+          <div>
+            <MarqueeRow items={items} duration={30} />
           </div>
         </div>
       </div>
