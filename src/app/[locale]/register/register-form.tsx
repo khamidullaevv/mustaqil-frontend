@@ -5,7 +5,17 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { Flame, Sparkles, ArrowRight, Eye, EyeOff, Trophy, BookOpen } from 'lucide-react';
+import {
+  Flame,
+  Sparkles,
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Trophy,
+  BookOpen,
+  Orbit,
+  UserPlus,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -74,7 +84,7 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
     try {
       await register({ username, email: email || undefined, password });
       await authLogin({ username, password });
-      router.replace(`/${locale}/dashboard`);
+      router.replace(locale ? `/${locale}/dashboard` : '/dashboard');
     } catch (err: unknown) {
       const message = err instanceof Error ? err.message : common.error;
       toast.error(message);
@@ -84,39 +94,72 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden flex items-center justify-center px-4 py-12">
-      <div className="absolute -top-40 -left-40 w-[36rem] h-[36rem] bg-brand-400/20 dark:bg-brand-500/20 rounded-full blur-3xl animate-blob pointer-events-none" />
-      <div className="absolute -bottom-40 -right-40 w-[32rem] h-[32rem] bg-accent-400/20 dark:bg-accent-500/15 rounded-full blur-3xl animate-blob animation-delay-2000 pointer-events-none" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#030307] px-4 py-24 text-white">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle at 88% 18%, rgba(103,232,249,0.10), transparent 42%), radial-gradient(circle at 12% 80%, rgba(251,191,36,0.09), transparent 45%), radial-gradient(circle at 50% 100%, rgba(251,146,60,0.06), transparent 50%)',
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage:
+            'radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px), radial-gradient(rgba(103,232,249,0.35) 1px, transparent 1px)',
+          backgroundSize: '86px 86px, 132px 132px',
+          backgroundPosition: '0 0, 43px 43px',
+        }}
+      />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_30%,rgba(0,0,0,0.6)_100%)]" />
 
-      <div className="relative w-full max-w-5xl grid lg:grid-cols-2 gap-8 items-center">
-        {/* На мобильном форма сверху, карусель скрыта; на десктопе — форма справа, карусель слева */}
-        <div className="hidden lg:block order-1">
+      <div className="relative z-10 grid w-full max-w-5xl items-center gap-8 lg:grid-cols-2">
+        <div className="order-1 hidden lg:block">
           <QuoteCarousel quotes={quotes} />
         </div>
 
-        <div className="relative z-10 w-full max-w-md mx-auto lg:mx-0 order-2">
-          <div className="bg-white/70 dark:bg-white/[0.06] backdrop-blur-xl rounded-3xl border border-white/60 dark:border-white/10 shadow-2xl shadow-slate-900/10 dark:shadow-black/40 p-8 transition-all duration-500">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="relative flex h-2.5 w-2.5">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-500 opacity-60" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-500" />
-              </span>
-              <Sparkles className="h-4 w-4 text-accent-500" />
-              <span className="text-sm font-semibold bg-gradient-to-r from-brand-700 to-brand-500 dark:from-brand-300 dark:to-accent-300 bg-clip-text text-transparent">
-                Mustaqil
+        <div className="order-2 relative mx-auto w-full max-w-md lg:mx-0">
+          <div className="card-glow relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#07070f]/95 p-7 shadow-[0_24px_80px_-30px_rgba(0,0,0,0.95)] sm:p-8">
+            <span className="pointer-events-none absolute left-0 top-0 h-4 w-4 border-l border-t border-ion-300/50" />
+            <span className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b border-r border-accent-300/50" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent-300/50 to-transparent" />
+
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <span className="relative flex h-7 w-7 items-center justify-center">
+                  <span className="absolute inset-0 rounded-full border border-white/10" />
+                  <span className="absolute h-5 w-5 rounded-full border border-accent-300/70 [transform:rotate(-25deg)_scaleX(1.6)] transition-transform duration-700 hover:rotate-[335deg]" />
+                  <span className="relative h-2.5 w-2.5 rounded-full bg-black ring-1 ring-white/20" />
+                  <span className="absolute right-1 top-1 h-1 w-1 rounded-full bg-accent-300 shadow-[0_0_10px_2px_rgba(251,191,36,0.85)]" />
+                </span>
+                <div className="flex flex-col leading-none">
+                  <span className="text-sm font-semibold tracking-tight text-white">
+                    Mustaqil<span className="text-accent-300">.</span>
+                  </span>
+                  <span className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.22em] text-slate-500">
+                    SYS // AUTH.REGISTER
+                  </span>
+                </div>
+              </div>
+
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-ion-300/25 bg-ion-300/[0.06] px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-ion-200">
+                <UserPlus className="h-3 w-3" />
+                NEW PULSAR
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white transition-colors duration-300">
+            <h1 className="mt-6 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
               {auth.register}
             </h1>
-            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1.5 text-sm text-slate-400">
               {auth.register_subtitle ?? 'Create your account'}
             </p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="username" className="text-slate-700 dark:text-slate-200">
+                <Label htmlFor="username" className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
                   {auth.username}
                 </Label>
                 <Input
@@ -126,17 +169,17 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
                   placeholder={auth.username_placeholder ?? auth.username}
                   disabled={isLoading}
                   aria-invalid={!!usernameError}
-                  className="rounded-xl bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10 backdrop-blur transition-all duration-300 focus-visible:ring-brand-500"
+                  className="h-11 rounded-xl border-white/10 bg-white/[0.03] text-white placeholder:text-slate-600 transition-colors focus-visible:border-ion-300/50 focus-visible:ring-2 focus-visible:ring-ion-300/25"
                 />
                 {usernameError && (
-                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                  <p className="animate-in fade-in slide-in-from-top-1 text-xs text-destructive">
                     {usernameError}
                   </p>
                 )}
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="email" className="text-slate-700 dark:text-slate-200">
+                <Label htmlFor="email" className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
                   {auth.email}
                 </Label>
                 <Input
@@ -146,12 +189,12 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={auth.email_placeholder ?? auth.email}
                   disabled={isLoading}
-                  className="rounded-xl bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10 backdrop-blur transition-all duration-300 focus-visible:ring-brand-500"
+                  className="h-11 rounded-xl border-white/10 bg-white/[0.03] text-white placeholder:text-slate-600 transition-colors focus-visible:border-ion-300/50 focus-visible:ring-2 focus-visible:ring-ion-300/25"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="password" className="text-slate-700 dark:text-slate-200">
+                <Label htmlFor="password" className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
                   {auth.password}
                 </Label>
                 <div className="relative">
@@ -163,19 +206,23 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
                     placeholder={auth.password_placeholder ?? auth.password}
                     disabled={isLoading}
                     aria-invalid={!!passwordError}
-                    className="rounded-xl bg-white/60 dark:bg-white/5 border-white/60 dark:border-white/10 backdrop-blur pr-10 transition-all duration-300 focus-visible:ring-brand-500"
+                    className="h-11 rounded-xl border-white/10 bg-white/[0.03] pr-11 text-white placeholder:text-slate-600 transition-colors focus-visible:border-ion-300/50 focus-visible:ring-2 focus-visible:ring-ion-300/25"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
+                    className="group absolute right-2.5 top-1/2 inline-flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-slate-400 transition-colors hover:text-ion-300"
                     aria-label="Toggle password visibility"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" />
+                    ) : (
+                      <Eye className="h-4 w-4 transition-transform duration-500 group-hover:rotate-180" />
+                    )}
                   </button>
                 </div>
                 {passwordError && (
-                  <p className="text-xs text-destructive animate-in fade-in slide-in-from-top-1">
+                  <p className="animate-in fade-in slide-in-from-top-1 text-xs text-destructive">
                     {passwordError}
                   </p>
                 )}
@@ -184,29 +231,46 @@ export function RegisterForm({ auth, common, validation, locale }: RegisterFormP
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="group w-full h-11 rounded-full bg-gradient-to-r from-brand-600 to-brand-500 text-white font-semibold shadow-lg shadow-brand-600/25 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand-600/30 transition-all duration-300"
+                className="group relative h-11 w-full overflow-hidden rounded-full border border-accent-300/40 bg-gradient-to-r from-accent-300 via-accent-400 to-flare-400 font-semibold text-black shadow-[0_0_34px_-12px_rgba(251,191,36,0.9)] transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-110"
               >
+                <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="absolute -inset-10 animate-[spin_2.6s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0deg,rgba(255,255,255,0.5)_45deg,transparent_95deg)]" />
+                </span>
                 {isLoading ? (
-                  <span className="inline-flex items-center gap-2">
-                    <span className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                  <span className="relative z-10 inline-flex items-center gap-2">
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
                     {auth.register_button}...
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-2">
+                  <span className="relative z-10 inline-flex items-center gap-2">
                     {auth.register_button}
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <span className="inline-flex h-4 w-4 items-center justify-center transition-transform duration-700 group-hover:rotate-[360deg]">
+                      <ArrowRight className="h-4 w-4" />
+                    </span>
                   </span>
                 )}
               </Button>
             </form>
 
-            <div className="mt-6 text-center">
+            <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 text-sm">
               <Link
-                href={`/${locale}/login`}
-                className="text-sm text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-accent-400 transition-colors duration-300"
+                href="/login"
+                className="group inline-flex items-center gap-2 text-slate-400 transition-colors hover:text-ion-300"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-ion-300/40 transition-transform duration-500 group-hover:rotate-[360deg] group-hover:bg-ion-300" />
                 {auth.login_link}
               </Link>
+            </div>
+
+            <div className="mt-5 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-slate-600">
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="h-3 w-3 text-accent-300/70" />
+                STREAK INIT
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Orbit className="h-3 w-3 animate-[spin_8s_linear_infinite] text-ion-300/70" />
+                SECTOR 01–06
+              </span>
             </div>
           </div>
         </div>
