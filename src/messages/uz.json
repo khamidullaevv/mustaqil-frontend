@@ -148,6 +148,18 @@
       "login": "Kirish",
       "register": "Ro'yxatdan o'tish",
       "rights": "Barcha huquqlar himoyalangan."
+    },
+    "marquee": {
+      "algebra": "Algebra",
+      "geometry": "Geometriya",
+      "native": "Ona tili",
+      "informatics": "Informatika",
+      "math": "Matematika",
+      "physics": "Fizika",
+      "english": "Ingliz tili",
+      "chemistry": "Kimyo",
+      "biology": "Biologiya",
+      "history": "Tarix"
     }
   }
 }
