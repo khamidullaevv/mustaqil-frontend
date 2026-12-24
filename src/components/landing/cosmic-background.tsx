@@ -2,9 +2,27 @@
 
 import { useEffect, useRef } from 'react';
 
+type Star = {
+  x: number;
+  y: number;
+  z: number;
+  r: number;
+  tw: number;
+  phase: number;
+  color: string;
+};
+
+type Shooting = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  life: number;
+  max: number;
+};
+
 export function CosmicBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const parallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -12,106 +30,150 @@ export function CosmicBackground() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let w = (canvas.width = window.innerWidth);
-    let h = (canvas.height = window.innerHeight);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const palette = ['#ffffff', '#dbeafe', '#fef3c7', '#a5f3fc', '#fde68a'];
+
+    let w = 0;
+    let h = 0;
+    let dpr = 1;
+    let stars: Star[] = [];
+    let shooting: Shooting | null = null;
+    let nextShoot = performance.now() + 4000;
     let raf = 0;
-    let running = true;
-    let last = 0;
-    const interval = 1000 / 30;
+    let last = performance.now();
+    let scrollY = window.scrollY;
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
 
-    const stars: { x: number; y: number; r: number; a: number; tw: number; speed: number }[] = [];
-    const count = Math.min(120, Math.floor((w * h) / 14000));
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas!.width = Math.floor(w * dpr);
+      canvas!.height = Math.floor(h * dpr);
+      canvas!.style.width = `${w}px`;
+      canvas!.style.height = `${h}px`;
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    for (let i = 0; i < count; i++) {
-      stars.push({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.1 + 0.3,
-        a: Math.random() * 0.4 + 0.15,
-        tw: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.012 + 0.004,
+      const count = Math.min(420, Math.floor((w * h) / 5200));
+      stars = Array.from({ length: count }, () => {
+        const z = Math.random();
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          z,
+          r: 0.3 + z * 1.6,
+          tw: 0.4 + Math.random() * 2.2,
+          phase: Math.random() * Math.PI * 2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+        };
       });
     }
 
-    const draw = (ts: number) => {
-      if (!running) return;
-      raf = requestAnimationFrame(draw);
-      if (ts - last < interval) return;
-      last = ts;
+    function onPointer(e: PointerEvent) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }
+    function onScroll() {
+      scrollY = window.scrollY;
+    }
 
-      ctx.clearRect(0, 0, w, h);
+    function frame(now: number) {
+      const dt = Math.min(50, now - last);
+      last = now;
+      const t = now / 1000;
+      ctx!.clearRect(0, 0, w, h);
 
       for (const s of stars) {
-        s.tw += s.speed;
-        const alpha = s.a + Math.sin(s.tw) * 0.2;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 197, 24, ${alpha})`;
-        ctx.fill();
+        const px = (mouseX - w / 2) * 0.015 * s.z;
+        const py = (mouseY - h / 2) * 0.015 * s.z;
+        let y = s.y - scrollY * 0.08 * s.z - py * 0.2;
+        y = ((y % h) + h) % h;
+        const x = (((s.x - px) % w) + w) % w;
+        const alpha = reduce
+          ? 0.7
+          : 0.45 + 0.4 * Math.sin(t * s.tw + s.phase);
+
+        ctx!.globalAlpha = Math.max(0.05, alpha);
+        ctx!.fillStyle = s.color;
+        ctx!.beginPath();
+        ctx!.arc(x, y, s.r, 0, Math.PI * 2);
+        ctx!.fill();
       }
-    };
+      ctx!.globalAlpha = 1;
 
-    raf = requestAnimationFrame(draw);
+      if (!reduce) {
+        if (!shooting && now > nextShoot) {
+          shooting = {
+            x: Math.random() * w * 0.8 + w * 0.1,
+            y: Math.random() * h * 0.4,
+            vx: (Math.random() * 0.6 + 0.5) * 6,
+            vy: (Math.random() * 0.3 + 0.2) * 3,
+            life: 0,
+            max: 900,
+          };
+        }
+        if (shooting) {
+          shooting.life += dt;
+          shooting.x += (shooting.vx * dt) / 16;
+          shooting.y += (shooting.vy * dt) / 16;
+          const p = shooting.life / shooting.max;
+          if (p >= 1) {
+            shooting = null;
+            nextShoot = now + 4000 + Math.random() * 5000;
+          } else {
+            const a = 1 - p;
+            ctx!.globalAlpha = a * 0.35;
+            ctx!.strokeStyle = '#67e8f9';
+            ctx!.lineWidth = 3;
+            ctx!.beginPath();
+            ctx!.moveTo(shooting.x, shooting.y);
+            ctx!.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
+            ctx!.stroke();
 
-    const onResize = () => {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    };
-    const onVis = () => {
-      running = !document.hidden;
-      if (running) raf = requestAnimationFrame(draw);
-      else cancelAnimationFrame(raf);
-    };
+            ctx!.globalAlpha = a * 0.9;
+            ctx!.strokeStyle = '#ffffff';
+            ctx!.lineWidth = 1;
+            ctx!.beginPath();
+            ctx!.moveTo(shooting.x, shooting.y);
+            ctx!.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
+            ctx!.stroke();
+          }
+        }
+        ctx!.globalAlpha = 1;
+      }
 
-    window.addEventListener('resize', onResize);
-    document.addEventListener('visibilitychange', onVis);
+      raf = requestAnimationFrame(frame);
+    }
 
-    return () => {
-      running = false;
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', onResize);
-      document.removeEventListener('visibilitychange', onVis);
-    };
-  }, []);
+    resize();
+    raf = requestAnimationFrame(frame);
 
-  useEffect(() => {
-    const el = parallaxRef.current;
-    if (!el) return;
-    let target = 0;
-    let current = 0;
-    let raf = 0;
-
-    const onScroll = () => { target = window.scrollY; };
-    const loop = () => {
-      current += (target - current) * 0.08;
-      el.style.transform = `translate3d(0, ${current * 0.06}px, 0)`;
-      raf = requestAnimationFrame(loop);
-    };
-
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onPointer);
     window.addEventListener('scroll', onScroll, { passive: true });
-    raf = requestAnimationFrame(loop);
 
     return () => {
-      window.removeEventListener('scroll', onScroll);
       cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onPointer);
+      window.removeEventListener('scroll', onScroll);
     };
   }, []);
 
   return (
-    <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-[#0a0a0a]">
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,_rgba(245,197,24,0.06),_transparent_55%),radial-gradient(ellipse_at_80%_80%,_rgba(245,197,24,0.03),_transparent_50%)]" />
+    <div
+      aria-hidden
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-void"
+    >
+      <div className="absolute -left-[10%] top-[8%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(103,232,249,0.10),transparent_65%)] blur-3xl" />
+      <div className="absolute right-[-10%] top-[32%] h-[70vh] w-[70vh] rounded-full bg-[radial-gradient(circle,rgba(251,191,36,0.08),transparent_65%)] blur-3xl" />
+      <div className="absolute bottom-[-20%] left-[30%] h-[60vh] w-[60vh] rounded-full bg-[radial-gradient(circle,rgba(251,146,60,0.06),transparent_65%)] blur-3xl" />
 
-      <canvas ref={canvasRef} className="absolute inset-0" />
+      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-80" />
 
-      <div ref={parallaxRef} className="absolute inset-0 will-change-transform">
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[42rem] h-[42rem] rounded-full border border-[#f5c518]/[0.07] orbit-cw" />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[62rem] h-[62rem] rounded-full border border-white/[0.03] orbit-ccw" />
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[82rem] h-[82rem] rounded-full border border-white/[0.02] orbit-cw" />
-
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-[radial-gradient(circle,_rgba(245,197,24,0.18),_transparent_70%)] animate-breathe" />
-      </div>
-
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_transparent_50%,_rgba(0,0,0,0.9)_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(0,0,0,0.55)_100%)]" />
+      <div className="cosmic-noise absolute inset-0" />
     </div>
   );
 }
