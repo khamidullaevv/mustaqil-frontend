@@ -2,14 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 
-type Particle = {
-  r: number;
-  a: number;
-  speed: number;
-  size: number;
-  color: string;
-  alpha: number;
-};
+type Particle = { r: number; a: number; speed: number; size: number; color: string; alpha: number };
 
 export function BlackHole({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -24,16 +17,11 @@ export function BlackHole({ className = '' }: { className?: string }) {
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
-    let size = 0;
-    let raf = 0;
-    let last = performance.now();
-    let mouseX = 0;
-    let mouseY = 0;
-    let tiltX = 0;
-    let tiltY = 0;
+    let dpr = 1, size = 0, raf = 0, last = performance.now();
+    let mouseX = 0, mouseY = 0, tiltX = 0, tiltY = 0;
+    let running = false;
 
-    const particles: Particle[] = Array.from({ length: 260 }, () => {
+    const particles: Particle[] = Array.from({ length: 140 }, () => {
       const t = Math.pow(Math.random(), 1.4);
       const r = 0.58 + t * 0.62;
       const speed = (1.15 - t * 0.85) * (0.7 + Math.random() * 0.6);
@@ -51,7 +39,7 @@ export function BlackHole({ className = '' }: { className?: string }) {
     function resize() {
       const rect = wrap!.getBoundingClientRect();
       size = Math.min(rect.width, rect.height) || 500;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas!.width = Math.floor(size * dpr);
       canvas!.height = Math.floor(size * dpr);
       canvas!.style.width = `${size}px`;
@@ -86,7 +74,6 @@ export function BlackHole({ className = '' }: { className?: string }) {
       ctx!.fillStyle = glow;
       ctx!.fillRect(0, 0, size, size);
 
-      // lensing halo
       ctx!.save();
       ctx!.translate(cx, cy);
       ctx!.rotate(tiltX * 0.12);
@@ -105,7 +92,6 @@ export function BlackHole({ className = '' }: { className?: string }) {
       ctx!.stroke();
       ctx!.restore();
 
-      // accretion disk
       ctx!.save();
       ctx!.translate(cx, cy + tiltY * R * 0.04);
       ctx!.rotate(tiltX * 0.18);
@@ -126,8 +112,7 @@ export function BlackHole({ className = '' }: { className?: string }) {
         if (!reduce) p.a += p.speed * dt;
         const x = Math.cos(p.a) * p.r * R;
         const y = Math.sin(p.a) * p.r * R;
-        const alpha =
-          p.alpha * (0.65 + 0.35 * Math.sin(now / 600 + p.a * 4));
+        const alpha = p.alpha * (0.65 + 0.35 * Math.sin(now / 600 + p.a * 4));
         ctx!.globalAlpha = Math.max(0.05, alpha);
         ctx!.fillStyle = p.color;
         ctx!.beginPath();
@@ -137,7 +122,6 @@ export function BlackHole({ className = '' }: { className?: string }) {
       ctx!.globalAlpha = 1;
       ctx!.restore();
 
-      // photon ring
       const ringGrad = ctx!.createRadialGradient(cx, cy, R * 0.36, cx, cy, R * 0.56);
       ringGrad.addColorStop(0, 'rgba(255,255,255,0)');
       ringGrad.addColorStop(0.55, 'rgba(255, 236, 190, 0.55)');
@@ -148,7 +132,6 @@ export function BlackHole({ className = '' }: { className?: string }) {
       ctx!.arc(cx, cy, R * 0.56, 0, Math.PI * 2);
       ctx!.fill();
 
-      // event horizon
       ctx!.fillStyle = '#000000';
       ctx!.beginPath();
       ctx!.arc(cx, cy, R * 0.4, 0, Math.PI * 2);
@@ -161,15 +144,32 @@ export function BlackHole({ className = '' }: { className?: string }) {
     }
 
     function loop(now: number) {
+      if (!running) return;
+      if (now - last < 28) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       draw(now);
       raf = requestAnimationFrame(loop);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function stop() {
+      running = false;
+      cancelAnimationFrame(raf);
     }
 
     resize();
     if (reduce) {
       draw(performance.now());
     } else {
-      raf = requestAnimationFrame(loop);
+      start();
     }
 
     const ro = new ResizeObserver(() => {
@@ -177,11 +177,23 @@ export function BlackHole({ className = '' }: { className?: string }) {
       if (reduce) draw(performance.now());
     });
     ro.observe(wrap);
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (reduce) return;
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.01 }
+    );
+    io.observe(wrap);
+
     window.addEventListener('pointermove', onPointer);
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
       ro.disconnect();
+      io.disconnect();
       window.removeEventListener('pointermove', onPointer);
     };
   }, []);
