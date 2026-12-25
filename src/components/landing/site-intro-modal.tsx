@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import {
   X,
@@ -11,6 +12,10 @@ import {
   BarChart3,
   Languages,
   Sparkles,
+  Target,
+  Layers,
+  ShieldCheck,
+  Compass,
 } from 'lucide-react';
 
 const COPY = {
@@ -18,12 +23,41 @@ const COPY = {
     hint: 'Singulyarlikka bosing',
     eyebrow: 'MUSTAQIL // TIZIM HAQIDA',
     title: 'Har kuni Milliy sertifikatga tayyorgarlik',
-    lead: 'Mustaqil — kuniga bitta topshiriq, seriya, reyting va zaif mavzular tahlili orqali Milliy sertifikatga muntazam tayyorlanish platformasi.',
+    lead:
+      'Mustaqil — O‘zbekistondagi Milliy sertifikat imtihoniga muntazam tayyorgarlik ko‘rish uchun yaratilgan kosmik o‘quv tizimi. Bizning yondashuv: kuniga bitta kichik topshiriq, seriya, reyting va zaif mavzular tahlili. Maqsad — imtihon oldidan panikaga tushmaslik, balki har kuni barqaror rivojlanish.',
+    sections: [
+      {
+        title: 'Mustaqil nima qiladi?',
+        text:
+          'Platforma 6 asosiy fanni (matematika, fizika, ingliz tili, kimyo, biologiya, tarix) qamrab oladi va 500 dan ortiq savol bazasidan har kunga mos topshiriq tanlab beradi. Siz faqat bir necha daqiqa vaqt sarflaysiz — tizim esa bilim xaritasini, seriyani va zaif nuqtalarni kuzatib boradi.',
+      },
+      {
+        title: 'Uch qadamli tizim',
+        steps: [
+          'Fanni tanlang — o‘zingizga kerakli yo‘nalish va mavzularni belgilang.',
+          'Har kuni bitta topshiriqni yeching — seriya saqlanadi va ball oshadi.',
+          'Natijani tahlil qiling — qaysi mavzular kuchli, qayerda o‘sish kerakligini ko‘ring.',
+        ],
+      },
+      {
+        title: 'Nega bu ishlaydi?',
+        text:
+          'Katta imtihonga bir kechada tayyorlanib bo‘lmaydi. Mustaqil kichik kunlik odatni shakllantiradi: takrorlash, tezkor fikr-mulohaza, reytingdagi raqobat va vizual taraqqiyot. Bu miyaga bilimni uzoq muddatli xotiraga mustahkamlashga yordam beradi.',
+      },
+    ],
     bullets: [
-      'Kuniga bitta qisqa topshiriq — ritmni ushlab turadi',
-      'Seriya va reyting — motivatsiya va raqobat',
-      '6 fan va 3 til — o‘zingizga kerakli yo‘nalish',
-      'Zaif mavzular tahlili — qayerda o‘sish kerakligi',
+      'Kuniga bitta qisqa topshiriq — ortiqcha yuklamasdan ritm',
+      'Seriya va reyting — motivatsiya va sog‘lom raqobat',
+      '6 fan va 3 til — interfeys o‘zbek, rus va ingliz tillarida',
+      'Zaif mavzular tahlili — aniq qayerda ishlash kerakligi',
+      'Milliy sertifikat 2026 formatiga mos savollar',
+      'Telefonda ham, kompyuterda ham qulay kosmik interfeys',
+    ],
+    stats: [
+      { label: 'Savollar bazasi', value: '500+' },
+      { label: 'Fanlar', value: '6' },
+      { label: 'Tillar', value: '3' },
+      { label: 'Kunlik ritm', value: '1 vazifa' },
     ],
     cta: 'Bepul boshlash',
     login: 'Kirish',
@@ -33,12 +67,41 @@ const COPY = {
     hint: 'Нажми на сингулярность',
     eyebrow: 'MUSTAQIL // О СИСТЕМЕ',
     title: 'Ежедневная подготовка к Milliy sertifikat',
-    lead: 'Mustaqil — это платформа для регулярной подготовки к Milliy sertifikat: одно задание в день, стрики, рейтинг и аналитика слабых тем.',
+    lead:
+      'Mustaqil — это образовательная космическая система для регулярной подготовки к экзамену Milliy sertifikat в Узбекистане. Наш подход: одно короткое задание в день, стрик, рейтинг и аналитика слабых тем. Цель — не паниковать перед экзаменом, а стабильно расти каждый день.',
+    sections: [
+      {
+        title: 'Что делает Mustaqil?',
+        text:
+          'Платформа охватывает 6 ключевых предметов (математика, физика, английский, химия, биология, история) и из базы 500+ вопросов подбирает задание на каждый день. Вы тратите всего несколько минут, а система ведёт карту знаний, стрик и слабые места.',
+      },
+      {
+        title: 'Три шага системы',
+        steps: [
+          'Выберите предмет — направление и темы, которые нужны именно вам.',
+          'Решайте по одной задаче в день — стрик сохраняется, баллы растут.',
+          'Анализируйте результат — видно сильные темы и где ещё нужно подтянуть.',
+        ],
+      },
+      {
+        title: 'Почему это работает?',
+        text:
+          'К большому экзамену нельзя подготовиться за одну ночь. Mustaqil формирует маленькую ежедневную привычку: повторение, быстрая обратная связь, соревнование в рейтинге и визуальный прогресс. Это помогает мозгу закреплять знания в долговременной памяти.',
+      },
+    ],
     bullets: [
-      'Одно короткое задание в день — держит ритм',
-      'Стрики и рейтинг — мотивация и соревнование',
-      '6 предметов и 3 языка — выбирай своё направление',
-      'Аналитика слабых тем — видно, где расти',
+      'Одно короткое задание в день — ритм без перегрузки',
+      'Стрики и рейтинг — мотивация и здоровая конкуренция',
+      '6 предметов и 3 языка — интерфейс на узбекском, русском и английском',
+      'Аналитика слабых тем — точно видно, где работать',
+      'Вопросы под формат Milliy sertifikat 2026',
+      'Удобный космический интерфейс на телефоне и компьютере',
+    ],
+    stats: [
+      { label: 'База вопросов', value: '500+' },
+      { label: 'Предметов', value: '6' },
+      { label: 'Языка', value: '3' },
+      { label: 'Дневной ритм', value: '1 задача' },
     ],
     cta: 'Начать бесплатно',
     login: 'Войти',
@@ -48,12 +111,41 @@ const COPY = {
     hint: 'Click the singularity',
     eyebrow: 'MUSTAQIL // ABOUT THE SYSTEM',
     title: 'Daily preparation for Milliy sertifikat',
-    lead: 'Mustaqil is a platform for regular preparation for Milliy sertifikat: one task a day, streaks, leaderboard, and weak-topic analytics.',
+    lead:
+      'Mustaqil is a cosmic learning system built for consistent preparation for the Milliy sertifikat exam in Uzbekistan. Our approach: one short task a day, streaks, leaderboard, and weak-topic analytics. The goal is to grow steadily every day instead of panicking before the exam.',
+    sections: [
+      {
+        title: 'What does Mustaqil do?',
+        text:
+          'The platform covers 6 core subjects (mathematics, physics, English, chemistry, biology, history) and picks a daily task from a 500+ question base. You spend just a few minutes a day while the system tracks your knowledge map, streak, and weak spots.',
+      },
+      {
+        title: 'Three-step system',
+        steps: [
+          'Choose a subject — set the direction and topics you actually need.',
+          'Solve one task a day — keep your streak alive and earn points.',
+          'Review analytics — see strong topics and where to improve.',
+        ],
+      },
+      {
+        title: 'Why does it work?',
+        text:
+          'You cannot cram for a major exam overnight. Mustaqil builds a small daily habit: spaced repetition, fast feedback, leaderboard competition, and visual progress. This helps your brain lock knowledge into long-term memory.',
+      },
+    ],
     bullets: [
-      'One short task a day — keeps the rhythm',
-      'Streaks and leaderboard — motivation and competition',
-      '6 subjects and 3 languages — pick your direction',
-      'Weak-topic analytics — see where to grow',
+      'One short task a day — rhythm without overload',
+      'Streaks and leaderboard — motivation and healthy competition',
+      '6 subjects and 3 languages — Uzbek, Russian, and English UI',
+      'Weak-topic analytics — know exactly where to work',
+      'Questions aligned with the Milliy sertifikat 2026 format',
+      'Cosmic, responsive UI on both mobile and desktop',
+    ],
+    stats: [
+      { label: 'Question base', value: '500+' },
+      { label: 'Subjects', value: '6' },
+      { label: 'Languages', value: '3' },
+      { label: 'Daily rhythm', value: '1 task' },
     ],
     cta: 'Start free',
     login: 'Login',
@@ -65,7 +157,7 @@ export function getIntroCopy(locale: string) {
   return COPY[locale as keyof typeof COPY] ?? COPY.en;
 }
 
-const ICONS = [Flame, Trophy, Languages, BarChart3];
+const BULLET_ICONS = [Flame, Trophy, Languages, BarChart3, Target, Layers];
 
 export function SiteIntroModal({
   open,
@@ -77,6 +169,11 @@ export function SiteIntroModal({
   locale: string;
 }) {
   const copy = getIntroCopy(locale);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -92,117 +189,173 @@ export function SiteIntroModal({
     };
   }, [open, onClose]);
 
-  if (!open) return null;
+  if (!open || !mounted) return null;
 
-  return (
+  return createPortal(
     <div
-      className="intro-backdrop fixed inset-0 z-[100] flex items-center justify-center p-4"
+      className="intro-backdrop fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={copy.title}
       onClick={onClose}
     >
-      <div className="absolute inset-0 bg-black/60 dark:bg-black/80" />
+      <div className="absolute inset-0 bg-slate-950/55 dark:bg-black/80 backdrop-blur-[3px]" />
 
-      {/* Горизонт событий: расходящееся кольцо */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[60vmin] w-[60vmin] -translate-x-1/2 -translate-y-1/2">
-        <div className="intro-horizon absolute inset-0 rounded-full border border-accent-300/60" />
+      {/* Горизонт событий */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[72vmin] w-[72vmin] -translate-x-1/2 -translate-y-1/2">
+        <div className="intro-horizon absolute inset-0 rounded-full border-2 border-solar-500/60 dark:border-accent-300/60" />
         <div
-          className="intro-horizon absolute inset-0 rounded-full border border-ion-300/40"
-          style={{ animationDelay: '0.25s' }}
+          className="intro-horizon absolute inset-0 rounded-full border border-ion-500/50 dark:border-ion-300/40"
+          style={{ animationDelay: '0.22s' }}
         />
-        <div className="intro-ring absolute inset-[12%] rounded-full border border-dashed border-white/15" />
-        <div className="intro-ring-rev absolute inset-[24%] rounded-full border border-accent-300/20" />
+        <div className="intro-ring absolute inset-[14%] rounded-full border border-dashed border-slate-900/15 dark:border-white/15" />
+        <div className="intro-ring-rev absolute inset-[26%] rounded-full border border-solar-600/25 dark:border-accent-300/20" />
       </div>
 
       <div
-        className="intro-panel relative w-full max-w-2xl overflow-hidden rounded-3xl border border-border bg-card/95 p-6 text-card-foreground shadow-[0_30px_120px_-30px_rgba(0,0,0,0.8)] sm:p-8"
+        className="intro-panel hud-panel hud-bracket-tl hud-bracket-br relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <span className="pointer-events-none absolute left-0 top-0 h-4 w-4 border-l border-t border-ion-300/50" />
-        <span className="pointer-events-none absolute bottom-0 right-0 h-4 w-4 border-b border-r border-accent-300/50" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ion-300/50 to-transparent" />
+        {/* Верхняя световая линия */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-ion-500/60 to-transparent dark:via-ion-300/60" />
 
-        <div className="flex items-start justify-between gap-4">
-          <div className="intro-line" style={{ animationDelay: '0.05s' }}>
-            <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ion-300">
-              <Sparkles className="h-3.5 w-3.5 text-accent-300" />
+        {/* Шапка */}
+        <div className="relative flex shrink-0 items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-8 sm:py-5">
+          <div className="intro-line" style={{ animationDelay: '0.04s' }}>
+            <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-ion-700 dark:text-ion-300">
+              <Sparkles className="h-3.5 w-3.5 text-solar-600 dark:text-accent-300" />
               {copy.eyebrow}
             </div>
+            <h2 className="mt-2 text-xl font-bold tracking-tight text-foreground sm:text-2xl lg:text-3xl">
+              {copy.title}
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label={copy.close}
-            className="group inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background/40 text-muted-foreground transition-colors hover:border-accent-300/50 hover:text-foreground"
+            className="group inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border bg-background/60 text-muted-foreground transition-colors hover:border-solar-500/60 hover:text-foreground"
           >
             <X className="h-4 w-4 transition-transform duration-500 group-hover:rotate-[360deg]" />
           </button>
         </div>
 
-        <h2
-          className="intro-line mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
-          style={{ animationDelay: '0.12s' }}
-        >
-          {copy.title}
-        </h2>
+        {/* Контент со скроллом */}
+        <div className="relative flex-1 overflow-y-auto px-5 py-5 sm:px-8 sm:py-6">
+          <p
+            className="intro-line max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base"
+            style={{ animationDelay: '0.1s' }}
+          >
+            {copy.lead}
+          </p>
 
-        <p
-          className="intro-line mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base"
-          style={{ animationDelay: '0.2s' }}
-        >
-          {copy.lead}
-        </p>
-
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {copy.bullets.map((b, i) => {
-            const Icon = ICONS[i % ICONS.length];
-            return (
-              <li
-                key={b}
-                className="intro-line flex items-start gap-3 rounded-xl border border-border bg-background/40 p-3"
-                style={{ animationDelay: `${0.28 + i * 0.08}s` }}
+          {/* Статистика */}
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {copy.stats.map((s, i) => (
+              <div
+                key={s.label}
+                className="intro-line rounded-2xl border border-border bg-background/50 px-4 py-3"
+                style={{ animationDelay: `${0.15 + i * 0.06}s` }}
               >
-                <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-                  <Icon className="h-3.5 w-3.5 text-accent-300" />
-                </span>
-                <span className="text-sm leading-snug text-foreground/90">{b}</span>
-              </li>
-            );
-          })}
-        </ul>
+                <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted-foreground">
+                  {s.label}
+                </div>
+                <div className="mt-1 text-xl font-bold text-foreground sm:text-2xl">
+                  {s.value}
+                </div>
+              </div>
+            ))}
+          </div>
 
-        <div
-          className="intro-line mt-7 flex flex-wrap items-center gap-3"
-          style={{ animationDelay: '0.65s' }}
-        >
-          <Link
-            href="/register"
-            className="group inline-flex h-11 items-center gap-2 rounded-full border border-accent-300/40 bg-gradient-to-r from-accent-300 via-accent-400 to-flare-400 px-5 text-sm font-semibold text-black shadow-[0_0_30px_-10px_rgba(251,191,36,0.9)] transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-110"
-          >
-            {copy.cta}
-            <ArrowRight className="h-4 w-4 transition-transform duration-700 group-hover:rotate-[360deg]" />
-          </Link>
-          <Link
-            href="/login"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background/40 px-5 text-sm font-medium text-foreground transition-colors hover:border-ion-300/40"
-          >
-            {copy.login}
-          </Link>
+          {/* Секции */}
+          <div className="mt-7 grid gap-5 lg:grid-cols-3">
+            {copy.sections.map((sec, idx) => (
+              <div
+                key={sec.title}
+                className="intro-line rounded-2xl border border-border bg-background/45 p-4 sm:p-5"
+                style={{ animationDelay: `${0.28 + idx * 0.08}s` }}
+              >
+                <div className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-solar-700 dark:text-accent-300">
+                  {idx === 0 ? <Compass className="h-3.5 w-3.5" /> : idx === 1 ? <ShieldCheck className="h-3.5 w-3.5" /> : <Target className="h-3.5 w-3.5" />}
+                  0{idx + 1}
+                </div>
+                <h3 className="mt-2 text-base font-semibold text-foreground">
+                  {sec.title}
+                </h3>
+
+                {'text' in sec && sec.text && (
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {sec.text}
+                  </p>
+                )}
+
+                {'steps' in sec && sec.steps && (
+                  <ol className="mt-3 space-y-2.5">
+                    {sec.steps.map((st, i) => (
+                      <li key={st} className="flex gap-2.5 text-sm leading-snug text-foreground/90">
+                        <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-border bg-card font-mono text-[10px] text-ion-700 dark:text-ion-300">
+                          {i + 1}
+                        </span>
+                        <span>{st}</span>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {/* Буллеты */}
+          <div className="mt-7">
+            <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+              // SYSTEM CAPABILITIES
+            </div>
+            <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
+              {copy.bullets.map((b, i) => {
+                const Icon = BULLET_ICONS[i % BULLET_ICONS.length];
+                return (
+                  <li
+                    key={b}
+                    className="intro-line flex items-start gap-3 rounded-xl border border-border bg-card/70 px-3.5 py-3"
+                    style={{ animationDelay: `${0.5 + i * 0.05}s` }}
+                  >
+                    <span className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-solar-700 dark:text-accent-300">
+                      <Icon className="h-3.5 w-3.5" />
+                    </span>
+                    <span className="text-sm leading-snug text-foreground/90">{b}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
 
-        <div className="mt-6 flex items-center justify-between border-t border-border pt-4 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
-          <span className="inline-flex items-center gap-2">
-            <BookOpen className="h-3 w-3 text-ion-300" />
-            SECTOR 01–06
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_2px_rgba(52,211,153,0.6)]" />
+        {/* Футер модалки */}
+        <div className="relative flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border px-5 py-4 sm:px-8">
+          <div className="intro-line flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground" style={{ animationDelay: '0.75s' }}>
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shadow-[0_0_8px_2px_rgba(16,185,129,0.5)]" />
             SYSTEM READY
-          </span>
+          </div>
+
+          <div className="intro-line flex items-center gap-2.5" style={{ animationDelay: '0.8s' }}>
+            <Link
+              href="/login"
+              className="inline-flex h-10 items-center rounded-full border border-border bg-background/60 px-4 text-sm font-medium text-foreground transition-colors hover:border-ion-500/50"
+            >
+              {copy.login}
+            </Link>
+            <Link
+              href="/register"
+              className="group inline-flex h-10 items-center gap-2 rounded-full border border-solar-600/40 bg-gradient-to-r from-solar-400 via-solar-500 to-flare-500 px-5 text-sm font-semibold text-black shadow-[0_0_28px_-10px_rgba(245,158,11,0.9)] transition-[transform,filter] hover:-translate-y-0.5 hover:brightness-105"
+            >
+              {copy.cta}
+              <ArrowRight className="h-4 w-4 transition-transform duration-700 group-hover:rotate-[360deg]" />
+            </Link>
+          </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
