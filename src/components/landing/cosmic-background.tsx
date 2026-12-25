@@ -21,7 +21,7 @@ export function CosmicBackground() {
     const isMobile = window.matchMedia('(max-width: 768px)').matches;
 
     const palette = isLight
-      ? ['#0f172a', '#1e293b', '#0e7490', '#b45309', '#334155']
+      ? ['#0f172a', '#334155', '#0284c7', '#b45309', '#7c3aed']
       : ['#ffffff', '#dbeafe', '#fef3c7', '#a5f3fc', '#fde68a'];
 
     let w = 0, h = 0, dpr = 1;
@@ -45,15 +45,15 @@ export function CosmicBackground() {
       canvas!.style.height = `${h}px`;
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const base = isMobile ? 90 : 200;
-      const count = Math.min(base, Math.floor((w * h) / (isMobile ? 12000 : 8000)));
+      const base = isMobile ? 80 : 180;
+      const count = Math.min(base, Math.floor((w * h) / (isMobile ? 12000 : 9000)));
       stars = Array.from({ length: count }, () => {
         const z = Math.random();
         return {
           x: Math.random() * w,
           y: Math.random() * h,
           z,
-          r: 0.3 + z * (isLight ? 1.1 : 1.5),
+          r: 0.3 + z * (isLight ? 1.0 : 1.5),
           tw: 0.4 + Math.random() * 2.2,
           phase: Math.random() * Math.PI * 2,
           color: palette[Math.floor(Math.random() * palette.length)],
@@ -87,7 +87,7 @@ export function CosmicBackground() {
         const x = (((s.x - px) % w) + w) % w;
         const alpha = reduce ? 0.7 : 0.45 + 0.4 * Math.sin(t * s.tw + s.phase);
 
-        ctx!.globalAlpha = Math.max(0.05, alpha * (isLight ? 0.55 : 1));
+        ctx!.globalAlpha = Math.max(0.06, alpha * (isLight ? 0.4 : 0.95));
         ctx!.fillStyle = s.color;
         ctx!.beginPath();
         ctx!.arc(x, y, s.r, 0, Math.PI * 2);
@@ -117,14 +117,14 @@ export function CosmicBackground() {
           } else {
             const a = 1 - p;
             ctx!.globalAlpha = a * 0.35;
-            ctx!.strokeStyle = isLight ? '#0e7490' : '#67e8f9';
+            ctx!.strokeStyle = isLight ? '#0284c7' : '#67e8f9';
             ctx!.lineWidth = 3;
             ctx!.beginPath();
             ctx!.moveTo(shooting.x, shooting.y);
             ctx!.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
             ctx!.stroke();
 
-            ctx!.globalAlpha = a * 0.9;
+            ctx!.globalAlpha = a * (isLight ? 0.6 : 0.9);
             ctx!.strokeStyle = isLight ? '#0f172a' : '#ffffff';
             ctx!.lineWidth = 1;
             ctx!.beginPath();
@@ -171,29 +171,34 @@ export function CosmicBackground() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-background"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
+      style={{
+        background: isLight
+          ? 'linear-gradient(180deg, #faf6ee 0%, #f4eee2 45%, #eef3f9 100%)'
+          : '#030307',
+      }}
     >
       <div
-        className="absolute -left-[10%] top-[8%] h-[60vh] w-[60vh] rounded-full"
+        className="absolute -left-[12%] top-[6%] h-[62vh] w-[62vh] rounded-full"
         style={{
           background: isLight
-            ? 'radial-gradient(circle, rgba(8,145,178,0.10), transparent 65%)'
+            ? 'radial-gradient(circle, rgba(245,158,11,0.16), transparent 66%)'
             : 'radial-gradient(circle, rgba(103,232,249,0.10), transparent 65%)',
         }}
       />
       <div
-        className="absolute right-[-10%] top-[32%] h-[70vh] w-[70vh] rounded-full"
+        className="absolute right-[-12%] top-[28%] h-[72vh] w-[72vh] rounded-full"
         style={{
           background: isLight
-            ? 'radial-gradient(circle, rgba(217,119,6,0.10), transparent 65%)'
+            ? 'radial-gradient(circle, rgba(2,132,199,0.12), transparent 66%)'
             : 'radial-gradient(circle, rgba(251,191,36,0.08), transparent 65%)',
         }}
       />
       <div
-        className="absolute bottom-[-20%] left-[30%] h-[60vh] w-[60vh] rounded-full"
+        className="absolute bottom-[-22%] left-[28%] h-[62vh] w-[62vh] rounded-full"
         style={{
           background: isLight
-            ? 'radial-gradient(circle, rgba(194,65,12,0.06), transparent 65%)'
+            ? 'radial-gradient(circle, rgba(234,88,12,0.09), transparent 66%)'
             : 'radial-gradient(circle, rgba(251,146,60,0.06), transparent 65%)',
         }}
       />
@@ -204,7 +209,7 @@ export function CosmicBackground() {
         className="absolute inset-0"
         style={{
           background: isLight
-            ? 'radial-gradient(ellipse at center, transparent 40%, rgba(15,23,42,0.06) 100%)'
+            ? 'radial-gradient(ellipse at center, transparent 55%, rgba(180, 150, 100, 0.08) 100%)'
             : 'radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.55) 100%)',
         }}
       />
