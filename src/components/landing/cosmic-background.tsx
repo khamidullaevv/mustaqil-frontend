@@ -1,219 +1,72 @@
-'use client';
+import Link from 'next/link';
+import type { CSSProperties } from 'react';
+import { getTranslations } from 'next-intl/server';
+import { ArrowRight, Rocket } from 'lucide-react';
 
-import { useEffect, useRef } from 'react';
-import { useTheme } from 'next-themes';
+export async function CtaBanner({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'landing.cta' });
 
-type Star = { x: number; y: number; z: number; r: number; tw: number; phase: number; color: string };
-type Shooting = { x: number; y: number; vx: number; vy: number; life: number; max: number };
-
-export function CosmicBackground() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { resolvedTheme } = useTheme();
-  const isLight = resolvedTheme === 'light';
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
-
-    const palette = isLight
-      ? ['#0f172a', '#334155', '#0284c7', '#b45309', '#7c3aed']
-      : ['#ffffff', '#dbeafe', '#fef3c7', '#a5f3fc', '#fde68a'];
-
-    let w = 0, h = 0, dpr = 1;
-    let stars: Star[] = [];
-    let shooting: Shooting | null = null;
-    let nextShoot = performance.now() + 4000;
-    let raf = 0;
-    let last = performance.now();
-    let scrollY = window.scrollY;
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    let running = true;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.2 : 1.5);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas!.width = Math.floor(w * dpr);
-      canvas!.height = Math.floor(h * dpr);
-      canvas!.style.width = `${w}px`;
-      canvas!.style.height = `${h}px`;
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      const base = isMobile ? 80 : 180;
-      const count = Math.min(base, Math.floor((w * h) / (isMobile ? 12000 : 9000)));
-      stars = Array.from({ length: count }, () => {
-        const z = Math.random();
-        return {
-          x: Math.random() * w,
-          y: Math.random() * h,
-          z,
-          r: 0.3 + z * (isLight ? 1.0 : 1.5),
-          tw: 0.4 + Math.random() * 2.2,
-          phase: Math.random() * Math.PI * 2,
-          color: palette[Math.floor(Math.random() * palette.length)],
-        };
-      });
-    }
-
-    const onPointer = (e: PointerEvent) => {
-      if (isMobile) return;
-      mouseX = e.clientX;
-      mouseY = e.clientY;
-    };
-    const onScroll = () => { scrollY = window.scrollY; };
-
-    function frame(now: number) {
-      if (!running) return;
-      const dt = now - last;
-      if (dt < (isMobile ? 45 : 33)) {
-        raf = requestAnimationFrame(frame);
-        return;
-      }
-      last = now;
-      const t = now / 1000;
-      ctx!.clearRect(0, 0, w, h);
-
-      for (const s of stars) {
-        const px = isMobile ? 0 : (mouseX - w / 2) * 0.015 * s.z;
-        const py = isMobile ? 0 : (mouseY - h / 2) * 0.015 * s.z;
-        let y = s.y - scrollY * 0.08 * s.z - py * 0.2;
-        y = ((y % h) + h) % h;
-        const x = (((s.x - px) % w) + w) % w;
-        const alpha = reduce ? 0.7 : 0.45 + 0.4 * Math.sin(t * s.tw + s.phase);
-
-        ctx!.globalAlpha = Math.max(0.06, alpha * (isLight ? 0.4 : 0.95));
-        ctx!.fillStyle = s.color;
-        ctx!.beginPath();
-        ctx!.arc(x, y, s.r, 0, Math.PI * 2);
-        ctx!.fill();
-      }
-      ctx!.globalAlpha = 1;
-
-      if (!reduce && !isMobile) {
-        if (!shooting && now > nextShoot) {
-          shooting = {
-            x: Math.random() * w * 0.8 + w * 0.1,
-            y: Math.random() * h * 0.4,
-            vx: (Math.random() * 0.6 + 0.5) * 6,
-            vy: (Math.random() * 0.3 + 0.2) * 3,
-            life: 0,
-            max: 900,
-          };
-        }
-        if (shooting) {
-          shooting.life += dt;
-          shooting.x += (shooting.vx * dt) / 16;
-          shooting.y += (shooting.vy * dt) / 16;
-          const p = shooting.life / shooting.max;
-          if (p >= 1) {
-            shooting = null;
-            nextShoot = now + 4500 + Math.random() * 5000;
-          } else {
-            const a = 1 - p;
-            ctx!.globalAlpha = a * 0.35;
-            ctx!.strokeStyle = isLight ? '#0284c7' : '#67e8f9';
-            ctx!.lineWidth = 3;
-            ctx!.beginPath();
-            ctx!.moveTo(shooting.x, shooting.y);
-            ctx!.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
-            ctx!.stroke();
-
-            ctx!.globalAlpha = a * (isLight ? 0.6 : 0.9);
-            ctx!.strokeStyle = isLight ? '#0f172a' : '#ffffff';
-            ctx!.lineWidth = 1;
-            ctx!.beginPath();
-            ctx!.moveTo(shooting.x, shooting.y);
-            ctx!.lineTo(shooting.x - shooting.vx * 12, shooting.y - shooting.vy * 12);
-            ctx!.stroke();
-          }
-        }
-        ctx!.globalAlpha = 1;
-      }
-
-      raf = requestAnimationFrame(frame);
-    }
-
-    const onVis = () => {
-      if (document.hidden) {
-        running = false;
-        cancelAnimationFrame(raf);
-      } else {
-        running = true;
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      }
-    };
-
-    resize();
-    raf = requestAnimationFrame(frame);
-
-    window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', onPointer, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    document.addEventListener('visibilitychange', onVis);
-
-    return () => {
-      running = false;
-      cancelAnimationFrame(raf);
-      window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', onPointer);
-      window.removeEventListener('scroll', onScroll);
-      document.removeEventListener('visibilitychange', onVis);
-    };
-  }, [isLight]);
+  const dots = Array.from({ length: 10 }, (_, i) => {
+    const angle = (i / 10) * Math.PI * 2;
+    const dist = 170 + (i % 3) * 45;
+    return {
+      '--sx': `${Math.cos(angle) * dist}px`,
+      '--sy': `${Math.sin(angle) * dist}px`,
+      '--dur': `${3.2 + (i % 4) * 0.9}s`,
+      '--delay': `${(i % 5) * 0.6}s`,
+      background: i % 2 === 0 ? '#f59e0b' : '#0284c7',
+      boxShadow: i % 2 === 0 ? '0 0 8px 1px rgba(245,158,11,0.75)' : '0 0 8px 1px rgba(2,132,199,0.75)',
+    } as CSSProperties;
+  });
 
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-      style={{
-        background: isLight
-          ? 'linear-gradient(180deg, #faf6ee 0%, #f4eee2 45%, #eef3f9 100%)'
-          : '#030307',
-      }}
-    >
-      <div
-        className="absolute -left-[12%] top-[6%] h-[62vh] w-[62vh] rounded-full"
-        style={{
-          background: isLight
-            ? 'radial-gradient(circle, rgba(245,158,11,0.16), transparent 66%)'
-            : 'radial-gradient(circle, rgba(103,232,249,0.10), transparent 65%)',
-        }}
-      />
-      <div
-        className="absolute right-[-12%] top-[28%] h-[72vh] w-[72vh] rounded-full"
-        style={{
-          background: isLight
-            ? 'radial-gradient(circle, rgba(2,132,199,0.12), transparent 66%)'
-            : 'radial-gradient(circle, rgba(251,191,36,0.08), transparent 65%)',
-        }}
-      />
-      <div
-        className="absolute bottom-[-22%] left-[28%] h-[62vh] w-[62vh] rounded-full"
-        style={{
-          background: isLight
-            ? 'radial-gradient(circle, rgba(234,88,12,0.09), transparent 66%)'
-            : 'radial-gradient(circle, rgba(251,146,60,0.06), transparent 65%)',
-        }}
-      />
+    <section className="relative overflow-hidden py-24 sm:py-28">
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div className="relative h-[500px] w-[500px] max-w-[120vw]">
+          <svg viewBox="0 0 200 200" className="animate-rotate-slow absolute inset-0 h-full w-full" style={{ animationDuration: '24s' }} fill="none">
+            <defs>
+              <linearGradient id="cta-ring-1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#d97706" stopOpacity="0.65" />
+                <stop offset="100%" stopColor="#0284c7" stopOpacity="0.2" />
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" stroke="currentColor" className="text-foreground/10" />
+            <circle cx="100" cy="100" r="98" stroke="url(#cta-ring-1)" strokeWidth="1.5" strokeDasharray="36 220" strokeLinecap="round" />
+          </svg>
 
-      <canvas ref={canvasRef} className="absolute inset-0 h-full w-full opacity-80" />
+          <svg viewBox="0 0 200 200" className="animate-rotate-slow-rev absolute inset-[12%] h-[76%] w-[76%]" style={{ animationDuration: '32s' }} fill="none">
+            <circle cx="100" cy="100" r="98" stroke="currentColor" className="text-foreground/10" strokeDasharray="6 10" />
+            <circle cx="100" cy="100" r="98" stroke="#0284c7" strokeOpacity="0.35" strokeWidth="1.5" strokeDasharray="26 220" strokeLinecap="round" />
+          </svg>
 
-      <div
-        className="absolute inset-0"
-        style={{
-          background: isLight
-            ? 'radial-gradient(ellipse at center, transparent 55%, rgba(180, 150, 100, 0.08) 100%)'
-            : 'radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.55) 100%)',
-        }}
-      />
-      <div className="cosmic-noise absolute inset-0" />
-    </div>
+          <div className="absolute inset-[32%] rounded-full border border-solar-500/25" />
+
+          {dots.map((style, i) => (
+            <span key={i} className="animate-infall absolute left-1/2 top-1/2 -ml-0.5 -mt-0.5 h-1.5 w-1.5 rounded-full" style={style} />
+          ))}
+        </div>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div className="card-glow hud-bracket-tl hud-bracket-br relative mx-auto max-w-2xl overflow-hidden rounded-3xl border border-border bg-card/95 px-6 py-12 text-center shadow-[0_24px_80px_-32px_rgba(15,23,42,0.35)] dark:bg-[#05050b]/90 dark:shadow-[0_24px_80px_-32px_rgba(0,0,0,0.95)] sm:px-12">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-solar-500/60 to-transparent" />
+
+          <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-border bg-background/60">
+            <Rocket className="h-5 w-5 text-solar-700 dark:text-accent-300" />
+          </div>
+
+          <h2 className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">{t('title')}</h2>
+          <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground sm:text-base">{t('subtitle')}</p>
+
+          <Link
+            href="/register"
+            className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-gradient-to-r from-solar-400 via-solar-500 to-flare-500 px-6 text-sm font-semibold text-black shadow-[0_0_44px_-12px_rgba(245,158,11,0.9)] transition-[transform,filter] duration-300 hover:-translate-y-0.5 hover:brightness-105"
+          >
+            {t('button')}
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-0.5" />
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }
