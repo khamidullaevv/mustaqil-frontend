@@ -1,19 +1,19 @@
 import type { CSSProperties } from 'react';
 import { getTranslations } from 'next-intl/server';
 
-type Item = { label: string; color: string };
+type Item = { label: string; cls: string };
 
-const COLORS: Record<string, string> = {
-  algebra: '#67e8f9',
-  geometry: '#22d3ee',
-  native: '#fbbf24',
-  informatics: '#a78bfa',
-  math: '#67e8f9',
-  physics: '#fbbf24',
-  english: '#a78bfa',
-  chemistry: '#fb923c',
-  biology: '#34d399',
-  history: '#fb7185',
+const CLASSES: Record<string, string> = {
+  algebra: 'glyph-math',
+  geometry: 'glyph-math',
+  native: 'glyph-physics',
+  informatics: 'glyph-english',
+  math: 'glyph-math',
+  physics: 'glyph-physics',
+  english: 'glyph-english',
+  chemistry: 'glyph-chemistry',
+  biology: 'glyph-biology',
+  history: 'glyph-history',
 };
 
 function MarqueeRow({
@@ -42,16 +42,15 @@ function MarqueeRow({
           return (
             <span
               key={`${item.label}-${i}`}
-              className="belt-item inline-flex shrink-0 items-center gap-2.5 pr-10 text-sm font-medium uppercase tracking-[0.18em] text-slate-300/80"
+              className={`belt-item inline-flex shrink-0 items-center gap-2.5 pr-9 text-sm font-semibold uppercase tracking-[0.16em] text-foreground/80 ${item.cls}`}
               style={{
                 '--wave-dur': `${3.6 + (idx % 4) * 0.5}s`,
                 '--wave-delay': `${waveDelay}s`,
               } as CSSProperties}
             >
-              <span className="relative inline-flex h-4 w-4 items-center justify-center" style={{ color: item.color }}>
-                <span className="absolute inset-0 rounded-full border border-current opacity-45" />
-                <span className="absolute inset-[28%] rounded-full border border-current opacity-70" style={{ transform: 'rotate(-25deg) scaleX(1.6)' }} />
-                <span className="h-1.5 w-1.5 rounded-full bg-current" style={{ boxShadow: `0 0 10px ${item.color}` }} />
+              <span className="relative inline-flex h-5 w-5 items-center justify-center rounded-full" style={{ background: 'var(--glyph-soft)' }}>
+                <span className="absolute inset-0 rounded-full border border-current opacity-40" />
+                <span className="h-1.5 w-1.5 rounded-full bg-current shadow-[0_0_8px_currentColor]" />
               </span>
               {item.label}
             </span>
@@ -66,22 +65,16 @@ export async function SubjectMarquee({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: 'landing.marquee' });
 
   const keys = ['algebra', 'geometry', 'native', 'informatics', 'math', 'physics', 'english', 'chemistry', 'biology', 'history'] as const;
-  const items: Item[] = keys.map((k) => ({ label: t(k), color: COLORS[k] }));
+  const items: Item[] = keys.map((k) => ({ label: t(k), cls: CLASSES[k] }));
 
   return (
-    <section className="relative overflow-hidden border-y border-white/[0.06] bg-white/[0.012] py-4 sm:py-16">
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-void to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-void to-transparent" />
-
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="photon-sweep absolute inset-y-0 left-0 w-[22vw] min-w-[140px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-      </div>
-
-      <div style={{ perspective: '900px' }} className="relative">
-        <div className="space-y-1">
-          <div>
-            <MarqueeRow items={items} duration={30} />
-          </div>
+    <section className="relative overflow-hidden border-y border-border bg-card/50 py-6 dark:bg-white/[0.015]">
+      <div className="edge-fade-x relative space-y-4">
+        <div className="rotate-[-1.2deg]">
+          <MarqueeRow items={items} duration={42} />
+        </div>
+        <div className="rotate-[1.2deg]">
+          <MarqueeRow items={items} duration={56} reverse offset={0.4} />
         </div>
       </div>
     </section>
