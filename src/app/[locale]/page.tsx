@@ -28,7 +28,7 @@ export default async function LocalePage({
   setRequestLocale(locale);
 
   return (
-    <div className="cosmic-landing relative isolate min-h-screen overflow-x-clip bg-background text-foreground">
+    <div className="relative isolate min-h-screen overflow-x-clip bg-background text-foreground">
       <CosmicBackground />
       <div className="relative z-10">
         <Hero locale={locale} />
